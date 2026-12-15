@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-browser
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.appbrowsercrawlontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-browser")
+  (:iri-base "https://itonami.cloud/ns/app-browser-crawl-ontology#")
+
+  (class :app-browser-crawl-ontology/BrowserAgent
+    (:extends [:kotoba/Resource])
+    (:implements [:app-browser-crawl-ontology/DomainGovernedArtifact])
+    (:primary-key :app-browser-crawl-ontology/entityId)
+    (:required [:app-browser-crawl-ontology/entityId :app-browser-crawl-ontology/agentName :app-browser-crawl-ontology/wasmModulePath :app-browser-crawl-ontology/llmModelId :app-browser-crawl-ontology/isActive :app-browser-crawl-ontology/lastHeartbeat])
+    (:invariant "A BrowserAgent must transition through provisioned -> active -> draining -> retired states; no agent may skip the active state.")
+    (:meaning "governs"))
+
+  (class :app-browser-crawl-ontology/CrawlEngine
+    (:extends [:kotoba/Resource])
+    (:implements [:app-browser-crawl-ontology/DomainGovernedArtifact])
+    (:primary-key :app-browser-crawl-ontology/entityId)
+    (:required [:app-browser-crawl-ontology/entityId :app-browser-crawl-ontology/engineVersion :app-browser-crawl-ontology/concurrencyLimit :app-browser-crawl-ontology/renderTimeoutMs :app-browser-crawl-ontology/antibotEnabled :app-browser-crawl-ontology/lastDeployedAt])
+    (:invariant "Every URL in a FrontierQueue must have a unique sourceUrl; duplicate enqueues are rejected at the queue boundary.")
+    (:meaning "constrains"))
+
+  (class :app-browser-crawl-ontology/FrontierQueue
+    (:extends [:kotoba/Resource])
+    (:implements [:app-browser-crawl-ontology/DomainGovernedArtifact])
+    (:primary-key :app-browser-crawl-ontology/entityId)
+    (:required [:app-browser-crawl-ontology/entityId :app-browser-crawl-ontology/queueDepth :app-browser-crawl-ontology/priorityThreshold :app-browser-crawl-ontology/isDraining :app-browser-crawl-ontology/lastEnqueueAt])
+    (:invariant "Each CrawlResult must record exactly one sourceUrl and one extractedAt timestamp; results without provenance are invalid.")
+    (:meaning "tracks"))
+
+  (class :app-browser-crawl-ontology/CrawlResult
+    (:extends [:kotoba/Resource])
+    (:implements [:app-browser-crawl-ontology/DomainGovernedArtifact])
+    (:primary-key :app-browser-crawl-ontology/entityId)
+    (:required [:app-browser-crawl-ontology/entityId :app-browser-crawl-ontology/sourceUrl :app-browser-crawl-ontology/httpStatusCode :app-browser-crawl-ontology/contentLengthBytes :app-browser-crawl-ontology/parseConfidence :app-browser-crawl-ontology/extractedAt])
+    (:invariant "A BrowserlessInstance with torProxyEnabled=true must not share sessions with instances where torProxyEnabled=false.")
+    (:meaning "enforces"))
+
+  (class :app-browser-crawl-ontology/BrowserlessInstance
+    (:extends [:kotoba/Resource])
+    (:implements [:app-browser-crawl-ontology/DomainGovernedArtifact])
+    (:primary-key :app-browser-crawl-ontology/entityId)
+    (:required [:app-browser-crawl-ontology/entityId :app-browser-crawl-ontology/instanceName :app-browser-crawl-ontology/torProxyEnabled :app-browser-crawl-ontology/maxSessions :app-browser-crawl-ontology/containerImage :app-browser-crawl-ontology/provisionedAt])
+    (:invariant "An LlmBrowserPipeline marked isProduction=true must have nodeCount >= 1 and toolCount >= 1; empty pipelines cannot be promoted.")
+    (:meaning "governs"))
+
+  (class :app-browser-crawl-ontology/LlmBrowserPipeline
+    (:extends [:kotoba/Resource])
+    (:implements [:app-browser-crawl-ontology/DomainGovernedArtifact])
+    (:primary-key :app-browser-crawl-ontology/entityId)
+    (:required [:app-browser-crawl-ontology/entityId :app-browser-crawl-ontology/pipelineName :app-browser-crawl-ontology/nodeCount :app-browser-crawl-ontology/toolCount :app-browser-crawl-ontology/isProduction :app-browser-crawl-ontology/lastModifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A pipeline definition connecting LLM reasoning nodes to browser actions for autonomous web navigation."))
+
+  (relation :app-browser-crawl-ontology/agentOperatesEngine
+    (:from :app-browser-crawl-ontology/BrowserAgent)
+    (:to :app-browser-crawl-ontology/CrawlEngine)
+    (:foreign-key :app-browser-crawl-ontology/entityId))
+
+  (relation :app-browser-crawl-ontology/engineFeedsFrontier
+    (:from :app-browser-crawl-ontology/CrawlEngine)
+    (:to :app-browser-crawl-ontology/FrontierQueue)
+    (:foreign-key :app-browser-crawl-ontology/entityId))
+
+  (relation :app-browser-crawl-ontology/frontierYieldsResult
+    (:from :app-browser-crawl-ontology/FrontierQueue)
+    (:to :app-browser-crawl-ontology/CrawlResult)
+    (:foreign-key :app-browser-crawl-ontology/entityId))
+
+  (relation :app-browser-crawl-ontology/engineUsesBrowserless
+    (:from :app-browser-crawl-ontology/CrawlEngine)
+    (:to :app-browser-crawl-ontology/BrowserlessInstance)
+    (:foreign-key :app-browser-crawl-ontology/entityId))
+
+  (relation :app-browser-crawl-ontology/pipelineDrivesAgent
+    (:from :app-browser-crawl-ontology/LlmBrowserPipeline)
+    (:to :app-browser-crawl-ontology/BrowserAgent)
+    (:foreign-key :app-browser-crawl-ontology/entityId))
+
+  (action :app-browser-crawl-ontology/provision-browser-agent
+    (:target :app-browser-crawl-ontology/BrowserAgent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Provision a new WASM browser agent instance with LLM model binding and WASM module assignment."))
+
+  (action :app-browser-crawl-ontology/enqueue-crawl-url
+    (:target :app-browser-crawl-ontology/FrontierQueue)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add a new URL to the frontier queue with priority scoring based on domain authority and freshness."))
+
+  (action :app-browser-crawl-ontology/deploy-crawl-engine
+    (:target :app-browser-crawl-ontology/CrawlEngine)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deploy or update a crawl engine version with updated concurrency limits and antibot configuration."))
+
+  (action :app-browser-crawl-ontology/spin-up-browserless
+    (:target :app-browser-crawl-ontology/BrowserlessInstance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Provision a new browserless server instance with optional Tor SOCKS5 proxy configuration."))
+
+  (action :app-browser-crawl-ontology/activate-llm-pipeline
+    (:target :app-browser-crawl-ontology/LlmBrowserPipeline)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate or promote an LLM browser pipeline to production status for autonomous browsing."))
+
+)

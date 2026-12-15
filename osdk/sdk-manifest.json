@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-browser-v1",
+  "ontologyApiName": "networkAwaiAppBrowser",
+  "ontologySha256": "9ffe123315e4da3ae6080343d1f1d456980378699a8621f31e9c57400a834bbe",
+  "ontologyMetadataSha256": "af99e2794669248dbfa6155bf8c93c4676c9a91f8adaa060bb9643344ad21f04",
+  "sdkTreeSha256": "5c89dd326887393c16fb61e5869adcf684a9b1eedfde04a18b127f9db5775a5b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "44f4948b5617a3e6e2c693f366b24eb982a74927f053353afb498ff45ed9aac4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1f65fe9392662ca36d7cd128af1a542bc5b01d905baf2a3aa549e32881c6ce32"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6d1a4a7d35be4fc251dafb4c0e6723d084059fbfa3c01568a185a7b6d84d5423"
+    },
+    {
+      "path": "sdk/ontology/actions/activateLlmPipeline.ts",
+      "sha256": "fb4557725ef3180f53f470e6261628aa7b91bd0eaad03f41c370919e61ad418d"
+    },
+    {
+      "path": "sdk/ontology/actions/deployCrawlEngine.ts",
+      "sha256": "ecfc15a105a819918b0ca23126a84dee8a173b666777c9e071a56f8dd633d347"
+    },
+    {
+      "path": "sdk/ontology/actions/enqueueCrawlUrl.ts",
+      "sha256": "c93e15567249bc2f4a152f712d2e9f30cd6fe404e57ab252da41214afead385e"
+    },
+    {
+      "path": "sdk/ontology/actions/provisionBrowserAgent.ts",
+      "sha256": "52739b1d1146319cca29a89cf2c905c4dfd4913f574ceb785094aa341463ed82"
+    },
+    {
+      "path": "sdk/ontology/actions/spinUpBrowserless.ts",
+      "sha256": "9ec06bf2074579f82e65c51eb69b1d7c21def302c53a4ab8ee5439ef14e63842"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "dae1a589a8c2723723851b01bc254a8b0ec25d3fbb046d777b262b3fb7598f59"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f67fd8d84f92ab73f25bd1092cc5be3b9412d15db4d3e10230d814e4b39b3d38"
+    },
+    {
+      "path": "sdk/ontology/objects/BrowserAgent.ts",
+      "sha256": "1d2235a0ead84df40b64a700c154fd729638cd8224663ad3cecfc41fcc18e111"
+    },
+    {
+      "path": "sdk/ontology/objects/BrowserlessInstance.ts",
+      "sha256": "d7ba3fc83472e5f472ff92990e4209f2ab1b3f17b5e8cc31f1593bc1bf90b071"
+    },
+    {
+      "path": "sdk/ontology/objects/CrawlEngine.ts",
+      "sha256": "adbfd0eb6479320749925b392d4089ea9d455707e3f0a1ce926fde0a1c6a43fa"
+    },
+    {
+      "path": "sdk/ontology/objects/CrawlResult.ts",
+      "sha256": "e0ba4175a89bb8204a4a7adf18d0890aee3e55e1bac40a74da2831ef61185f49"
+    },
+    {
+      "path": "sdk/ontology/objects/FrontierQueue.ts",
+      "sha256": "cb23b83d8f616b4e13331317d82b4ba015d31252bf85acfad48a1287e4242185"
+    },
+    {
+      "path": "sdk/ontology/objects/LlmBrowserPipeline.ts",
+      "sha256": "5d34325e4a1a65dc02d791fa3386438a076ad1cf22975000dc67b55b122fc981"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

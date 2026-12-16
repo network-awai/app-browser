@@ -1,71 +1,27 @@
+import { actions as crawlerActions, CRAWLER_NAMESPACE, objects as crawlerObjects } from "./crawler.spec.mts";
+import { actions as userActions, objects as userObjects } from "./ontology-spec.mts";
+
 export const REPO_FULL_NAME = "network-awai/app-burauza" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-burauza-v1" as const;
+export const CRAWLER_ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-burauza-crawler-v1" as const;
 export const ONTOLOGY_NAMESPACE = "network.awai.networkawaibrowserorchestration" as const;
 export const ONTOLOGY_API_NAME = "networkAwaiAppBurauza" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Browser Orchestration Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for the network-awai/app-burauza WASM browser-agent and crawler pipeline, covering frontier queues, crawl engines, browserless instances, LLM pipelines, and crawl results." as const;
-export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
-export const CROSS_ONTOLOGY_MODE = true as const;
-export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
-export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
-export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
-export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
-export const CROSS_ONTOLOGY_LINKS = [
-  {
-    "apiName": "networkAwaiBrowserOrchestrationToRepositoryAnchor",
-    "fromObject": "BrowserAgent",
-    "targetObject": "gov.RepositoryAnchor",
-    "targetOntology": "west-manifest.governance-core",
-    "foreignKey": "repositoryAnchorId"
-  },
-  {
-    "apiName": "networkAwaiBrowserOrchestrationToCanonicalParent",
-    "fromObject": "BrowserAgent",
-    "targetObject": "oac.SekaiShushuDomain",
-    "targetOntology": "itonami.oac.keisan.shushu",
-    "foreignKey": "canonicalTargetId"
-  }
-] as const;
-export const MD_DOCS_INDEXED = 15 as const;
+export const ONTOLOGY_DISPLAY_NAME = "Burauza Browser Ontology" as const;
+export const ONTOLOGY_SUMMARY =
+  "User ontology for Awai Burauza (browser): profiles, windows, tabs, bookmarks and folders, history, downloads and site permissions. Crawler types live in the crawler. namespace." as const;
 export const SDK_PACKAGE_NAME = "@itonami/network-awai-browser-orchestration-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
+export const CONSENT_SCOPE_RULE = "KOTOBA-164" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
 
 export const EXECUTION_MODES = ["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"] as const;
 export type ExecutionMode = (typeof EXECUTION_MODES)[number];
 
-export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"] as const;
-export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
-
-export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "BrowserAgent": "entityId",
-  "BrowserlessInstance": "entityId",
-  "CrawlEngine": "entityId",
-  "FrontierQueue": "entityId",
-  "LlmBrowserPipeline": "entityId",
-  "CrawlResult": "entityId"
-} as const;
-export const ACTION_BINDINGS = {
-  "provision-browser-agent": {
-    "objectType": "BrowserAgent",
-    "primaryKey": "entityId"
-  },
-  "deploy-crawl-engine": {
-    "objectType": "CrawlEngine",
-    "primaryKey": "entityId"
-  },
-  "enqueue-crawl-url": {
-    "objectType": "FrontierQueue",
-    "primaryKey": "entityId"
-  },
-  "spin-up-browserless": {
-    "objectType": "BrowserlessInstance",
-    "primaryKey": "entityId"
-  },
-  "activate-llm-pipeline": {
-    "objectType": "LlmBrowserPipeline",
-    "primaryKey": "entityId"
-  }
-} as const;
-export type ActionApiName = keyof typeof ACTION_BINDINGS;
+export const OBJECT_TYPE_PRIMARY_KEYS: Readonly<Record<string, string>> = Object.fromEntries(userObjects.map((o) => [o.apiName, o.primaryKey]));
+export const ACTION_BINDINGS: Readonly<Record<string, { objectType: string; kind: string }>> = Object.fromEntries(
+  userActions.map((a) => [a.apiName, { objectType: a.objectType, kind: a.kind }]),
+);
+export const CRAWLER_OBJECT_TYPES: readonly string[] = crawlerObjects.map((o) => `${CRAWLER_NAMESPACE}${o.apiName}`);
+export const CRAWLER_ACTIONS: readonly string[] = crawlerActions.map((a) => `${CRAWLER_NAMESPACE}${a.apiName}`);
+export type ActionApiName = string;

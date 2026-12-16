@@ -1,14 +1,14 @@
 {
-  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-browser-v1",
-  "ontologyApiName": "networkAwaiAppBrowser",
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-burauza-v1",
+  "ontologyApiName": "networkAwaiAppBurauza",
   "ontologySha256": "098771da3ca268cfb8da2a6ab2f29edc39b1a6a21fc13d89f8c189cb48ae14a5",
-  "ontologyMetadataSha256": "16ec45946100dd6ada0fbb7a131a0d6724f38a8fdf0181e343cb8bdde2b54eec",
-  "sdkTreeSha256": "253357cd7fb10018dd2aaca296f2290225c948b002b6544cf1a47bf4de52bf2b",
+  "ontologyMetadataSha256": "052c9dab01f6a37804b6372abaddae9eab3c1e12c566d865c718ee31fff7b833",
+  "sdkTreeSha256": "638dc72410fbf36062572664a5ddf21fc7ed7ea26085834c42170d9f586a5c81",
   "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "bd3105fc9ac7c731378efe15371cb1c4c17d3c04b827fe43517adc39f45a37e2"
+      "sha256": "f9ee66bfe96b6ea4ad280396c3cae41cd42bb087f458eec2bb8e19c45b7f7502"
     },
     {
       "path": "sdk/index.ts",

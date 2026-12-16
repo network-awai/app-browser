@@ -1,11 +1,11 @@
-# app-browser（LLM 判定）— itonami（dapp）上の分散型設計
+# app-burauza（LLM 判定）— itonami（dapp）上の分散型設計
 
 状態: 第 1 スライス実装（2026-10-20）。正本はこの文書。
 追跡: Linear JUN-128（親 JUN-116）。
 
 ## 位置づけ
 
-app-browser は **L2 Browser Agent**（browser.etzhayyim.com）—— JS レンダリング、
+app-burauza は **L2 Browser Agent**（browser.etzhayyim.com）—— JS レンダリング、
 stealth anti-bot、darkweb Tor proxy、phishing 検知、LLM エンティティ抽出。
 本スライスは **LLM 呼び出しと検索資源の判定**（nodes.cljk）を判定コア化。
 

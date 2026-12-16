@@ -1,7 +1,7 @@
 <!-- Auto-generated from osdk/ontology.mts + osdk/ontology.oac.kotoba. Do not hand-edit. -->
-# network-awai/app-browser — Palantir OSDK & Kotoba OaC
+# network-awai/app-burauza — Palantir OSDK & Kotoba OaC
 
-- **Ontology RID**: `ri.ontology.main.ontology.network-awai-app-browser-v1`
+- **Ontology RID**: `ri.ontology.main.ontology.network-awai-app-burauza-v1`
 - **Display Name**: Browser Orchestration Ontology
 - **Verification State**: `hypothesis`
 - **Canonical Interface**: `gov.DomainGovernedArtifact` (zero local interface duplication)

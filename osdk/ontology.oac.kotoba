@@ -1,4 +1,4 @@
-; Pure Kotoba S-form Companion Ontology for network-awai/app-browser
+; Pure Kotoba S-form Companion Ontology for network-awai/app-burauza
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
@@ -8,7 +8,7 @@
   (:status :active-companion)
   (:verification-state :hypothesis)
   (:as-of "2026-12-16")
-  (:authority "network-awai/app-browser")
+  (:authority "network-awai/app-burauza")
   (:iri-base "https://itonami.cloud/ns/network-awai-browser-orchestration#")
   (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 

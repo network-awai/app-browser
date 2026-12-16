@@ -1,4 +1,4 @@
-;; app-browser — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
+;; app-burauza — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
 ;; 判定コアは aiueos/browser_llm.cljk（LLM capability・資源上限・品質判定）。
 ;; 正本は provider/browser-agent/src-clj/etzhayyim/browser_agent/nodes.cljk。
 ;; pure（:effects #{}）。

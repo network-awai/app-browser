@@ -1,10 +1,8 @@
 export { Bookmark } from './objects/Bookmark.js';
 export { BookmarkFolder } from './objects/BookmarkFolder.js';
-export { BrowserWindow } from './objects/BrowserWindow.js';
-export { Download } from './objects/Download.js';
-export { File } from './objects/File.js';
-export { HistoryEntry } from './objects/HistoryEntry.js';
-export { Person } from './objects/Person.js';
-export { Profile } from './objects/Profile.js';
-export { SitePermission } from './objects/SitePermission.js';
-export { Tab } from './objects/Tab.js';
+export { BrowserTab } from './objects/BrowserTab.js';
+export { BrowsingHistoryEntry } from './objects/BrowsingHistoryEntry.js';
+export { BrowsingSession } from './objects/BrowsingSession.js';
+export { DownloadArtifact } from './objects/DownloadArtifact.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { SekaiShushuDomain } from './objects/SekaiShushuDomain.js';

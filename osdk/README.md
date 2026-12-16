@@ -1,15 +1,18 @@
+<!-- Auto-generated from osdk/ontology.mts + osdk/ontology.oac.kotoba. Do not hand-edit. -->
 # network-awai/app-burauza — Palantir OSDK & Kotoba OaC
 
-- **User ontology** (`ontology-spec.mts`, RID `ri.ontology.main.ontology.network-awai-app-burauza-v1`): user browsing data only.
-  Profile, BrowserWindow (Window), Tab, BookmarkFolder, Bookmark, HistoryEntry, Download, SitePermission.
-- **Cross-app references** (by api name, never copied): hozon `File` (`Download.savedFileId`), renrakusaki `Person` (`Profile.ownerPersonId`).
-- **Crawler namespace** (`crawler.spec.mts` → `crawler/ontology.json`, api names `crawler.*`): CrawlEngine, FrontierQueue,
-  BrowserAgent, BrowserlessInstance, LlmBrowserPipeline, CrawlResult. They implement `gov.DomainGovernedArtifact` and
-  `CrawlResult.indexedDocumentId` links to the kensaku `Document`.
-- **Functions** (`functions.mts`, shipped as `$Queries`): openTabs, bookmarksInFolder, historyByDate, historyBySite, downloads.
-- **Actions** run VALIDATE_ONLY → VALIDATE_AND_EXECUTE (`runtime.mts`) with validation rules, Green-Cross / ADR-0093
-  fail-closed and the KOTOBA-164 consent gate (`consent.mts`): allowing location, camera, microphone or clipboard
-  for a site, or turning sync on, needs fresh explicit consent naming the recipient.
+- **Ontology RID**: `ri.ontology.main.ontology.network-awai-app-burauza-v1`
+- **Display Name**: Burauza Browsing Ontology
+- **Verification State**: `hypothesis`
+- **Canonical Interface**: `gov.DomainGovernedArtifact` (zero local interface duplication)
+- **Canonical Parent Target**: `oac.SekaiShushuDomain`
+- **Cross-Ontology Links (2)**: `burauzaBrowsingOntologyToRepositoryAnchor` -> `gov.RepositoryAnchor`, `burauzaBrowsingOntologyToCanonicalParent` -> `oac.SekaiShushuDomain`
+- **Indexed Markdown Artifacts**: 15 (`osdk/docs-manifest.oac.kotoba`)
 
-`pnpm run generate-sdk` regenerates `ontology.json`, `ontology-metadata.json`, `sdk/`, `crawler/ontology.json` and
-`ontology.oac.kotoba`; `pnpm run check` verifies them byte for byte, typechecks and runs the tests.
+## Local ObjectTypes (6)
+- `BrowsingSession` (PK: `sessionId`) — A single browsing session initiated by the user, containing multiple tabs and navigation history.
+- `BrowserTab` (PK: `tabId`) — An individual tab within a browsing session, tracking the current URL and page state.
+- `Bookmark` (PK: `bookmarkId`) — A saved bookmark entry pointing to a specific URL with metadata.
+- `BookmarkFolder` (PK: `folderId`) — A folder used to organize bookmarks into hierarchical categories.
+- `DownloadArtifact` (PK: `downloadId`) — A file download initiated or completed through the browser.
+- `BrowsingHistoryEntry` (PK: `historyEntryId`) — A single entry in the user's browsing history recording a page visit.

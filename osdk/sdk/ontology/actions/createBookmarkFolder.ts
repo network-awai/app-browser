@@ -11,38 +11,86 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createBookmarkFolder {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    folderId: {
-      displayName: 'folderId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    kind: {
-      displayName: 'kind';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    name: {
-      displayName: 'name';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    parentFolderId: {
-      displayName: 'parentFolderId';
+    bookmarkId: {
+      displayName: 'BookmarkId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    position: {
-      displayName: 'position';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    depth: {
+      displayName: 'Depth';
+      multiplicity: false;
+      nullable: false;
       type: 'integer';
     };
-    profileId: {
-      displayName: 'profileId';
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    folderId: {
+      displayName: 'FolderId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isDefault: {
+      displayName: 'IsDefault';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    name: {
+      displayName: 'Name';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -50,26 +98,42 @@ export namespace createBookmarkFolder {
   };
 
   /**
-   * Creates a bookmark folder, optionally inside another.
+   * Creates a new bookmark folder, optionally nested under an existing folder.
    */
   export interface Params {
+    readonly bookmarkId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly depth: ActionParam.PrimitiveType<'integer'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
     readonly folderId: ActionParam.PrimitiveType<'string'>;
 
-    readonly kind: ActionParam.PrimitiveType<'string'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly isDefault: ActionParam.PrimitiveType<'boolean'>;
 
     readonly name: ActionParam.PrimitiveType<'string'>;
 
-    readonly parentFolderId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly position?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly profileId: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a bookmark folder, optionally inside another.
+     * Creates a new bookmark folder, optionally nested under an existing folder.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createBookmarkFolder.Params,
@@ -84,24 +148,32 @@ export namespace createBookmarkFolder {
 }
 
 /**
- * Creates a bookmark folder, optionally inside another.
+ * Creates a new bookmark folder, optionally nested under an existing folder.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [bookmarkId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} depth
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} folderId
- * @param {ActionParam.PrimitiveType<"string">} kind
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isDefault
  * @param {ActionParam.PrimitiveType<"string">} name
- * @param {ActionParam.PrimitiveType<"string">} [parentFolderId]
- * @param {ActionParam.PrimitiveType<"integer">} [position]
- * @param {ActionParam.PrimitiveType<"string">} profileId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface createBookmarkFolder extends ActionDefinition<createBookmarkFolder.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createBookmarkFolder';
-    description: 'Creates a bookmark folder, optionally inside another.';
-    displayName: 'New Bookmark Folder';
+    description: 'Creates a new bookmark folder, optionally nested under an existing folder.';
+    displayName: 'Create Bookmark Folder';
     modifiedEntities: {
       BookmarkFolder: {
         created: true;

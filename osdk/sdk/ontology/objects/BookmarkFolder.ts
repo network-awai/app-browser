@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Profile } from './Profile.js';
 import type { Bookmark } from './Bookmark.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,52 +17,110 @@ import type {
 
 export namespace BookmarkFolder {
   export type PropertyKeys =
-    'createdAt' | 'folderId' | 'kind' | 'name' | 'parentFolderId' | 'position' | 'profileId' | 'updatedAt';
+    | 'bookmarkId'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'depth'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'folderId'
+    | 'governanceStatus'
+    | 'isDefault'
+    | 'name'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly bookmarks: Bookmark.ObjectSet;
-    readonly parentFolder: $SingleLinkAccessor<BookmarkFolder>;
-    readonly profile: $SingleLinkAccessor<Profile>;
-    readonly subfolders: BookmarkFolder.ObjectSet;
+    readonly parentFolder: $SingleLinkAccessor<Bookmark>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   description: When the record was created (UTC).
+     *   display name: 'BookmarkId'
+     */
+    readonly bookmarkId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
+     *
+     *   display name: 'Depth'
+     */
+    readonly depth: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FolderId'
      */
     readonly folderId: $PropType['string'];
     /**
      *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
      */
-    readonly kind: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
+     *
+     *   display name: 'IsDefault'
+     */
+    readonly isDefault: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Name'
      */
     readonly name: $PropType['string'] | undefined;
     /**
      *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
      */
-    readonly parentFolderId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     */
-    readonly position: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     */
-    readonly profileId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   description: When the record last changed (UTC).
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -94,7 +151,7 @@ export interface BookmarkFolder extends $ObjectTypeDefinition {
     strictProps: BookmarkFolder.StrictProps;
     requiredProps: 'folderId';
     apiName: 'BookmarkFolder';
-    description: 'A folder of bookmarks; folders can nest.';
+    description: 'A folder used to organize bookmarks into hierarchical categories.';
     displayName: 'Bookmark Folder';
     icon: {
       type: 'blueprint';
@@ -102,13 +159,14 @@ export interface BookmarkFolder extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      bookmarks: $ObjectMetadata.Link<Bookmark, true>;
-      parentFolder: $ObjectMetadata.Link<BookmarkFolder, false>;
-      profile: $ObjectMetadata.Link<Profile, false>;
-      subfolders: $ObjectMetadata.Link<BookmarkFolder, true>;
+      parentFolder: $ObjectMetadata.Link<Bookmark, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'folderId';
@@ -117,43 +175,91 @@ export interface BookmarkFolder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   description: When the record was created (UTC).
+       *   display name: 'BookmarkId'
+       */
+      bookmarkId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
+       *
+       *   display name: 'Depth'
+       */
+      depth: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FolderId'
        */
       folderId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
        */
-      kind: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
+       *
+       *   display name: 'IsDefault'
+       */
+      isDefault: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Name'
        */
       name: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
        */
-      parentFolderId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       */
-      position: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       */
-      profileId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   description: When the record last changed (UTC).
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.BookmarkFolder';
     status: 'ACTIVE';
-    titleProperty: 'name';
+    titleProperty: 'folderId';
     type: 'object';
     visibility: undefined;
   };

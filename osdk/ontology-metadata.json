@@ -2560,10 +2560,10 @@
     }
   },
   "ontology": {
-    "apiName": "networkAwaiAppBrowser",
-    "description": "Governed ontology for the network-awai/app-browser WASM browser-agent and crawler pipeline, covering frontier queues, crawl engines, browserless instances, LLM pipelines, and crawl results.",
+    "apiName": "networkAwaiAppBurauza",
+    "description": "Governed ontology for the network-awai/app-burauza WASM browser-agent and crawler pipeline, covering frontier queues, crawl engines, browserless instances, LLM pipelines, and crawl results.",
     "displayName": "Browser Orchestration Ontology",
-    "rid": "ri.ontology.main.ontology.network-awai-app-browser-v1"
+    "rid": "ri.ontology.main.ontology.network-awai-app-burauza-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {

@@ -1,10 +1,10 @@
-; Markdown Documentation OaC Manifest for network-awai/app-browser
+; Markdown Documentation OaC Manifest for network-awai/app-burauza
 ; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
 
 (ontology network.awai.networkawaibrowserorchestration.docs
   (:version 1)
   (:schema-version "kotoba/oac/v1")
-  (:authority "network-awai/app-browser")
+  (:authority "network-awai/app-burauza")
   (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
   (:md-count 15)
   (:full-text-held false)

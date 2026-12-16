@@ -1,9 +1,9 @@
-export const REPO_FULL_NAME = "network-awai/app-browser" as const;
-export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-browser-v1" as const;
+export const REPO_FULL_NAME = "network-awai/app-burauza" as const;
+export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-burauza-v1" as const;
 export const ONTOLOGY_NAMESPACE = "network.awai.networkawaibrowserorchestration" as const;
-export const ONTOLOGY_API_NAME = "networkAwaiAppBrowser" as const;
+export const ONTOLOGY_API_NAME = "networkAwaiAppBurauza" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Browser Orchestration Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for the network-awai/app-browser WASM browser-agent and crawler pipeline, covering frontier queues, crawl engines, browserless instances, LLM pipelines, and crawl results." as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for the network-awai/app-burauza WASM browser-agent and crawler pipeline, covering frontier queues, crawl engines, browserless instances, LLM pipelines, and crawl results." as const;
 export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
 export const CROSS_ONTOLOGY_MODE = true as const;
 export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;

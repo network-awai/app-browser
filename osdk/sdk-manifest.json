@@ -1,10 +1,16 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.network-awai-app-burauza-v1",
   "ontologyApiName": "networkAwaiAppBurauza",
-  "ontologySha256": "098771da3ca268cfb8da2a6ab2f29edc39b1a6a21fc13d89f8c189cb48ae14a5",
-  "ontologyMetadataSha256": "052c9dab01f6a37804b6372abaddae9eab3c1e12c566d865c718ee31fff7b833",
-  "sdkTreeSha256": "638dc72410fbf36062572664a5ddf21fc7ed7ea26085834c42170d9f586a5c81",
-  "fileCount": 21,
+  "ontologySha256": "7953ff0e4a70be10abc80fd05dafcbf9cea1e2762ec164785645d83a55736f23",
+  "ontologyMetadataSha256": "e230fe1ab42dfab3b4b2552bfcd2ff05bb1778d7da9cd795f068e4e73bf4c0fc",
+  "sdkTreeSha256": "7fe0c9a89f07af6ba881b07d1ded9e90d587b7c8ee86d68a33ce5407fe39f566",
+  "secondaryOntologies": [
+    {
+      "path": "crawler/ontology.json",
+      "sha256": "e6273dc268d39ee56e601bc6e4b8fcf5d7b13821e53bafe692f858a955a4fe23"
+    }
+  ],
+  "fileCount": 50,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,31 +18,123 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "f291a524730c0efd2e124ff66aa166770b7f9b1e26933d7b211ad0d36fc21647"
+      "sha256": "b09144572dcf7579c8897e5944a23426511fd7e7df5edf5801c187c60c067f84"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "6d1a4a7d35be4fc251dafb4c0e6723d084059fbfa3c01568a185a7b6d84d5423"
+      "sha256": "877fac02245f1721f4e69784c708e2eb6b412c101424b6945c5caf55f402c52e"
     },
     {
-      "path": "sdk/ontology/actions/activateLlmPipeline.ts",
-      "sha256": "bee94323a6fd96c22feba7f3fd658fd26423a952989e1907adb605b232a8d4bc"
+      "path": "sdk/ontology/actions/addBookmark.ts",
+      "sha256": "b78ccb5fd510c25c0229a58e3947ac4e80a870cb28c03f04c60f63c0b2ddebe0"
     },
     {
-      "path": "sdk/ontology/actions/deployCrawlEngine.ts",
-      "sha256": "a2e4b22386c0df57186274cf150ef85d2c4d7436954531f6391869c44923f7bd"
+      "path": "sdk/ontology/actions/cancelDownload.ts",
+      "sha256": "66777b33a5595e95ded661668b5ee992115f353175cead3c1004c2848a998f3d"
     },
     {
-      "path": "sdk/ontology/actions/enqueueCrawlUrl.ts",
-      "sha256": "c8b7928dbc1a9886885745362d36a991b29c1a706389571a5ff76f0d1be795c3"
+      "path": "sdk/ontology/actions/clearBrowsingData.ts",
+      "sha256": "b651a62e28a991b1364ca476697f0ced9829d9876ac956df2eab634b8487cf98"
     },
     {
-      "path": "sdk/ontology/actions/provisionBrowserAgent.ts",
-      "sha256": "fd6b2a259a884418b9e77d464aefb44dd89475622afeab4e545c68b80aece5d4"
+      "path": "sdk/ontology/actions/closeTab.ts",
+      "sha256": "ad0aef27dbefd85eca46ed64a3e2cf0b46c706716e1ff7d351d49cecd5141255"
     },
     {
-      "path": "sdk/ontology/actions/spinUpBrowserless.ts",
-      "sha256": "1ed2ce0856ba7b6bb9f9b7710b10b9c0d3a4729cb1a4028abff347a4136b2e71"
+      "path": "sdk/ontology/actions/closeWindow.ts",
+      "sha256": "17816f68c59bfc2f33a690c947e70d23fdfe47058f17191390cfb485c49b42ea"
+    },
+    {
+      "path": "sdk/ontology/actions/createBookmarkFolder.ts",
+      "sha256": "df57595f41842226984dcf040083404e315f5da188c29e711dca43b679d4d4b3"
+    },
+    {
+      "path": "sdk/ontology/actions/createProfile.ts",
+      "sha256": "5bb91523e96f99486c6dfe52798eec7007fda3bb6c4b42917109efd0389f999b"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteBookmark.ts",
+      "sha256": "41fcf655e2b3c4e105aa20d3132b09e19d902cdbf6edc832a5ddf3bbd70577c7"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteBookmarkFolder.ts",
+      "sha256": "ece327cc93f1b2a9d93b84233d58ed20fcac0775c777cd341319f9652a869496"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteDownload.ts",
+      "sha256": "9be16245655135a9890e0633c1faaa93ea8169af45dbafdfb019c55b2cd27f57"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteHistoryEntry.ts",
+      "sha256": "ca33127fbbb845535cf7947cf1f9584e998f02cfbc16e6808e06952bb9a1eb8b"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteProfile.ts",
+      "sha256": "322f518169fc341e77f1d93f757cf31055d1bf131e2e50d441f861b629db4752"
+    },
+    {
+      "path": "sdk/ontology/actions/forgetTab.ts",
+      "sha256": "894a95aacb8bf5f72bc2af81b5e56541e6ed36691e638b6c5d12b907023c8ee8"
+    },
+    {
+      "path": "sdk/ontology/actions/forgetWindow.ts",
+      "sha256": "e4e7d470231bb4fa3baca02f55eb561368858f7627b1510ccf2b26a20dee16da"
+    },
+    {
+      "path": "sdk/ontology/actions/grantSitePermission.ts",
+      "sha256": "689d7d28c2fa4337cb265eb78c8eea17a4d53c0c30136ecf97cf267c1cbcde3f"
+    },
+    {
+      "path": "sdk/ontology/actions/openTab.ts",
+      "sha256": "885a608e058765682f0e779ee64923674d12b1dfe120c90680c87ef223269025"
+    },
+    {
+      "path": "sdk/ontology/actions/openWindow.ts",
+      "sha256": "ff2aa3928bc45c4dcdc1ddab676d86b945e4e7ff30795ca09a1bc49e1918daf3"
+    },
+    {
+      "path": "sdk/ontology/actions/recordHistoryVisit.ts",
+      "sha256": "ef5a5ef0b3cb407f7981efcd5f279fdcd08946c5fcee2dd05ab2b164ae3500dc"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeSitePermission.ts",
+      "sha256": "6278bc8b0adc8945c5e0c900b7b3e7a9668016e65f46ebff2349d9a273f6fb04"
+    },
+    {
+      "path": "sdk/ontology/actions/startDownload.ts",
+      "sha256": "d79014603797d22e9ab54ade88ae92be3214b83f1041cab5fcef04cc061a754b"
+    },
+    {
+      "path": "sdk/ontology/actions/updateBookmark.ts",
+      "sha256": "fd41347eef6cc46f17b2d40675366819b057e17c051bdc9873de31c7432cd776"
+    },
+    {
+      "path": "sdk/ontology/actions/updateBookmarkFolder.ts",
+      "sha256": "c16888ae4452cb07ae767e4acb7d980106890f08d32ffc1923f2ac99370f6097"
+    },
+    {
+      "path": "sdk/ontology/actions/updateDownload.ts",
+      "sha256": "ac194b2c3fa8d51c3850262c03dd77447f6ca97720fd0c40c4f079f8e432db04"
+    },
+    {
+      "path": "sdk/ontology/actions/updateHistoryEntry.ts",
+      "sha256": "08be6f68dfc3432d8da6f665613b980a95687a0507e204cb7a9b900f1c47e6b8"
+    },
+    {
+      "path": "sdk/ontology/actions/updateProfile.ts",
+      "sha256": "e86552535fc920c9f228b67c9d30918f4e662dbb272226eef643f7995db15965"
+    },
+    {
+      "path": "sdk/ontology/actions/updateSitePermission.ts",
+      "sha256": "727bac15ca3e6e27f9eb729ca215184c1db92f2996aacfae92702895e88fe550"
+    },
+    {
+      "path": "sdk/ontology/actions/updateTab.ts",
+      "sha256": "e02002540442196122d375db2f94389617aebd5f683036dd7c70e5db80c2c8fd"
+    },
+    {
+      "path": "sdk/ontology/actions/updateWindow.ts",
+      "sha256": "a9477e35a7182e64e86fa18524cd054667fbb11a18c39a0d359acb0f9d884132"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -44,51 +142,75 @@
     },
     {
       "path": "sdk/ontology/interfaces.ts",
-      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
-    },
-    {
-      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "1af8de7996296e1566f668cdaae2007dac118b504e43f3f1f60ae6922264aa69"
+      "sha256": "39cd5d69ed08fbdf165126d0809a6bdde4d74d99cdb6778f67cf8b9ce0808322"
     },
     {
-      "path": "sdk/ontology/objects/BrowserAgent.ts",
-      "sha256": "d0401a1811726b1776c633dce09fdb22a92face1eaa8769dee386c6769adc66e"
+      "path": "sdk/ontology/objects/Bookmark.ts",
+      "sha256": "faa75b18e6744dad85e30cc0156fa3e9aa6e9fd37c18e3c15dbaebab627ee5a4"
     },
     {
-      "path": "sdk/ontology/objects/BrowserlessInstance.ts",
-      "sha256": "15ef68eb2999563fff2ab355e4b76c8805a1980ddd228113fdeec54345a8b7c8"
+      "path": "sdk/ontology/objects/BookmarkFolder.ts",
+      "sha256": "dabcacbf34e299dfd3d68f0bb329eb3f705eaafbb6e02c4c55e7764199a0b909"
     },
     {
-      "path": "sdk/ontology/objects/CrawlEngine.ts",
-      "sha256": "733dab0150937f8536b34df4f50cf8e5893086ed1f8123938faa0713bf6133dc"
+      "path": "sdk/ontology/objects/BrowserWindow.ts",
+      "sha256": "4c99c489b0e13fa92f2b8f8b0a7e9920bba47412f87db637db5565a6bcd01856"
     },
     {
-      "path": "sdk/ontology/objects/CrawlResult.ts",
-      "sha256": "eaa3cd439904139c41a4de450e675a7a540a15ed607bd7560b76a8ea72f24dd4"
+      "path": "sdk/ontology/objects/Download.ts",
+      "sha256": "e309032eb48fb69164f26d2e0b9766ff48bc69a96e6dd97c1f88cc6e49b97384"
     },
     {
-      "path": "sdk/ontology/objects/FrontierQueue.ts",
-      "sha256": "c328e88f30e720974216266b6fe6a829b5bff5f9657479d5d46bfdbff629e076"
+      "path": "sdk/ontology/objects/File.ts",
+      "sha256": "c60ba971192619b008c618b9be112a1d92ae3a99d20dcf1257a0591ec0a9f1a9"
     },
     {
-      "path": "sdk/ontology/objects/LlmBrowserPipeline.ts",
-      "sha256": "b4b39d82df2161bcaa07941b70983a969b6940be925ec0066b95dd684632424c"
+      "path": "sdk/ontology/objects/HistoryEntry.ts",
+      "sha256": "0b5b0cd986527e64e09a3914d1613b27e62d78eedb91687b825d4e17f71285d1"
     },
     {
-      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
-      "sha256": "2a670a511262f37e061d1c4abb0706c0ec5d0bc763c30b011e4fe1d83604f785"
+      "path": "sdk/ontology/objects/Person.ts",
+      "sha256": "269900dff4eb11f4b8fcdd74c3444d4ca1c4876c3b93c862be5ab2f83d9a84a5"
     },
     {
-      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
-      "sha256": "7e42b0089ea6ffb1a7b9e3942365f613d9500e0ab82ed910ed0ed382c50713d9"
+      "path": "sdk/ontology/objects/Profile.ts",
+      "sha256": "e81ff6a27d439ecf63d209ce04c7edeaa3e60cddf5ec6c1f39861359bb15fd3f"
+    },
+    {
+      "path": "sdk/ontology/objects/SitePermission.ts",
+      "sha256": "18d250835b0d8dc74b2ac9cd420653c2e69f1a4db549e6dac38aaa70f33350e3"
+    },
+    {
+      "path": "sdk/ontology/objects/Tab.ts",
+      "sha256": "464770e8522dc73bd9180bbf6dc4caf334d3f41d93f33e26d337d26de210b91b"
     },
     {
       "path": "sdk/ontology/queries.ts",
-      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      "sha256": "75f0b6d0cbc1b0ea4242a26d34a7a00990f6ad26671830cdb7e27f7860fe5b25"
+    },
+    {
+      "path": "sdk/ontology/queries/bookmarksInFolder.ts",
+      "sha256": "c9d2af4a4ce888e510e78fea8d3b30178e0128194ca1744577287f174391cc2d"
+    },
+    {
+      "path": "sdk/ontology/queries/downloads.ts",
+      "sha256": "be1fce632cb50528df3e1eb661a2433f78ce118067839941478d63c00c7fd5c3"
+    },
+    {
+      "path": "sdk/ontology/queries/historyByDate.ts",
+      "sha256": "c443fe392e95b1eecb732d15257d6b93a82dca0bf95303c7f3b33e7281a58969"
+    },
+    {
+      "path": "sdk/ontology/queries/historyBySite.ts",
+      "sha256": "4c8edacc7c9d44f96bca2d14dab03d1ca48ba96683b25b4af3bb3cb34d3a5998"
+    },
+    {
+      "path": "sdk/ontology/queries/openTabs.ts",
+      "sha256": "1d510ce9b3da30f142e10dc872f71efb5f2b9715abbb2efd4a260132c0d4c3f5"
     }
   ]
 }

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FrontierQueue } from './FrontierQueue.js';
+import type { BrowserAgent } from './BrowserAgent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,39 @@ import type {
 
 export namespace CrawlResult {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'contentLengthBytes'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'extractedAt'
+    | 'extractionConfidence'
     | 'governanceStatus'
-    | 'httpStatusCode'
-    | 'parseConfidence'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceUrl'
+    | 'statusCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceQueue: $SingleLinkAccessor<FrontierQueue>;
+    readonly producingAgent: $SingleLinkAccessor<BrowserAgent>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +83,9 @@ export namespace CrawlResult {
     /**
      *   property status: active
      *
-     *   display name: 'ExtractedAt'
+     *   display name: 'ExtractionConfidence'
      */
-    readonly extractedAt: $PropType['timestamp'] | undefined;
+    readonly extractionConfidence: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +95,27 @@ export namespace CrawlResult {
     /**
      *   property status: active
      *
-     *   display name: 'HttpStatusCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly httpStatusCode: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParseConfidence'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly parseConfidence: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SourceUrl'
      */
     readonly sourceUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusCode'
+     */
+    readonly statusCode: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface CrawlResult extends $ObjectTypeDefinition {
     strictProps: CrawlResult.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CrawlResult';
-    description: 'The extracted and parsed output from a single crawl operation, including content and metadata.';
+    description: 'The output artifact of a crawl execution, containing extracted content and metadata.';
     displayName: 'Crawl Result';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface CrawlResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceQueue: $ObjectMetadata.Link<FrontierQueue, false>;
+      producingAgent: $ObjectMetadata.Link<BrowserAgent, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +224,9 @@ export interface CrawlResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExtractedAt'
+       *   display name: 'ExtractionConfidence'
        */
-      extractedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      extractionConfidence: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +236,27 @@ export interface CrawlResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HttpStatusCode'
+       *   display name: 'OntologyVerificationState'
        */
-      httpStatusCode: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParseConfidence'
+       *   display name: 'RepositoryAnchorId'
        */
-      parseConfidence: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SourceUrl'
        */
       sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusCode'
+       */
+      statusCode: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

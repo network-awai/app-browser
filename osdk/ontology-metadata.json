@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-llm-pipeline": {
       "apiName": "activate-llm-pipeline",
-      "description": "Activate or promote an LLM browser pipeline to production status for autonomous browsing.",
+      "description": "Activate an LLM-augmented browser pipeline with validation digest binding.",
       "displayName": "Activate LLM Pipeline",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,48 +118,48 @@
             }
           }
         },
-        "isProduction": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsProduction",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastModifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastModifiedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "nodeCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "NodeCount",
+          "displayName": "IsActive",
           "required": true,
           "typeClasses": []
         },
-        "pipelineName": {
+        "modelIdentifier": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PipelineName",
+          "displayName": "ModelIdentifier",
           "required": true,
           "typeClasses": []
         },
-        "toolCount": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tokenBudget": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ToolCount",
+          "displayName": "TokenBudget",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +187,7 @@
     },
     "deploy-crawl-engine": {
       "apiName": "deploy-crawl-engine",
-      "description": "Deploy or update a crawl engine version with updated concurrency limits and antibot configuration.",
+      "description": "Deploy a crawl engine with specified concurrency and rate-limit parameters.",
       "displayName": "Deploy Crawl Engine",
       "operations": [
         {
@@ -178,12 +196,12 @@
         }
       ],
       "parameters": {
-        "antibotEnabled": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AntibotEnabled",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -203,6 +221,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deployedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeployedAt",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -294,22 +321,40 @@
             }
           }
         },
-        "lastDeployedAt": {
+        "isDeployed": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LastDeployedAt",
+          "displayName": "IsDeployed",
           "required": false,
           "typeClasses": []
         },
-        "renderTimeoutMs": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RenderTimeoutMs",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "rateLimitPerSecond": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RateLimitPerSecond",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +381,7 @@
     },
     "enqueue-crawl-url": {
       "apiName": "enqueue-crawl-url",
-      "description": "Add a new URL to the frontier queue with priority scoring based on domain authority and freshness.",
+      "description": "Add a URL to the frontier queue for subsequent crawl dispatch.",
       "displayName": "Enqueue Crawl URL",
       "operations": [
         {
@@ -345,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -452,13 +506,22 @@
           "required": false,
           "typeClasses": []
         },
-        "priorityThreshold": {
+        "maxDepth": {
           "dataType": {
-            "type": "double"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "PriorityThreshold",
+          "displayName": "MaxDepth",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "queueDepth": {
@@ -468,6 +531,24 @@
           "description": "",
           "displayName": "QueueDepth",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "seedUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SeedUrl",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +575,7 @@
     },
     "provision-browser-agent": {
       "apiName": "provision-browser-agent",
-      "description": "Provision a new WASM browser agent instance with LLM model binding and WASM module assignment.",
+      "description": "Provision a new WASM browser agent instance and register it in the ontology.",
       "displayName": "Provision Browser Agent",
       "operations": [
         {
@@ -503,13 +584,22 @@
         }
       ],
       "parameters": {
-        "agentName": {
+        "agentVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AgentName",
+          "displayName": "AgentVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -607,7 +697,7 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "lastHeartbeat": {
@@ -619,13 +709,31 @@
           "required": false,
           "typeClasses": []
         },
-        "llmModelId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LlmModelId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provisionedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProvisionedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +769,7 @@
     },
     "spin-up-browserless": {
       "apiName": "spin-up-browserless",
-      "description": "Provision a new browserless server instance with optional Tor SOCKS5 proxy configuration.",
+      "description": "Spin up a new headless browserless runtime with specified resource allocations.",
       "displayName": "Spin Up Browserless",
       "operations": [
         {
@@ -670,13 +778,22 @@
         }
       ],
       "parameters": {
-        "containerImage": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContainerImage",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "cpuAllocation": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CpuAllocation",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -768,40 +885,58 @@
             }
           }
         },
-        "instanceName": {
+        "instanceType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InstanceName",
+          "displayName": "InstanceType",
           "required": true,
           "typeClasses": []
         },
-        "maxSessions": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MaxSessions",
-          "required": true,
-          "typeClasses": []
-        },
-        "provisionedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ProvisionedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "torProxyEnabled": {
+        "isHealthy": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "TorProxyEnabled",
+          "displayName": "IsHealthy",
+          "required": false,
+          "typeClasses": []
+        },
+        "memoryLimitMb": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "MemoryLimitMb",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "spunUpAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SpunUpAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -829,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-browser under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BrowserAgent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,20 +1075,54 @@
       },
       "linkTypes": [
         {
-          "apiName": "operatedEngines",
-          "cardinality": "MANY",
-          "displayName": "operatedEngines",
-          "linkTypeRid": "ri.BrowserAgent.agent-operates-engine.CrawlEngine",
+          "apiName": "dispatchingEngine",
+          "cardinality": "ONE",
+          "displayName": "dispatchingEngine",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CrawlEngine.dispatches-to-agent.BrowserAgent",
           "objectTypeApiName": "CrawlEngine",
           "status": "ACTIVE"
         },
         {
-          "apiName": "drivingPipelines",
-          "cardinality": "ONE",
-          "displayName": "drivingPipelines",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LlmBrowserPipeline.pipeline-drives-agent.BrowserAgent",
+          "apiName": "hostedInstances",
+          "cardinality": "MANY",
+          "displayName": "hostedInstances",
+          "linkTypeRid": "ri.BrowserAgent.runs-on-instance.BrowserlessInstance",
+          "objectTypeApiName": "BrowserlessInstance",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "linkedPipelines",
+          "cardinality": "MANY",
+          "displayName": "linkedPipelines",
+          "linkTypeRid": "ri.BrowserAgent.augments-with-llm.LlmBrowserPipeline",
           "objectTypeApiName": "LlmBrowserPipeline",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "producedResults",
+          "cardinality": "MANY",
+          "displayName": "producedResults",
+          "linkTypeRid": "ri.BrowserAgent.produces-result.CrawlResult",
+          "objectTypeApiName": "CrawlResult",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.network-awai-browser-orchestration-to-repository-anchor.BrowserAgent",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.network-awai-browser-orchestration-to-canonical-parent.BrowserAgent",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -969,7 +1130,7 @@
         "aliases": [],
         "apiName": "BrowserAgent",
         "datasources": [],
-        "description": "A WASM-compiled browser agent instance that orchestrates LLM-driven page navigation and interaction.",
+        "description": "A WASM-compiled browser agent instance managed by the etzhayyim graph orchestrator.",
         "displayName": "Browser Agent",
         "icon": {
           "color": "#2D72D2",
@@ -979,12 +1140,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "agentName": {
+          "agentVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AgentName",
-            "rid": "ri.BrowserAgent.agentName",
+            "displayName": "AgentVersion",
+            "rid": "ri.BrowserAgent.agentVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BrowserAgent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1075,12 +1248,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "llmModelId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LlmModelId",
-            "rid": "ri.BrowserAgent.llmModelId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BrowserAgent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "provisionedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProvisionedAt",
+            "rid": "ri.BrowserAgent.provisionedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BrowserAgent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1133,7 +1330,7 @@
     "BrowserlessInstance": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,12 +1339,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "providingEngines",
+          "apiName": "hostingAgent",
           "cardinality": "ONE",
-          "displayName": "providingEngines",
+          "displayName": "hostingAgent",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CrawlEngine.engine-uses-browserless.BrowserlessInstance",
-          "objectTypeApiName": "CrawlEngine",
+          "linkTypeRid": "ri.BrowserAgent.runs-on-instance.BrowserlessInstance",
+          "objectTypeApiName": "BrowserAgent",
           "status": "ACTIVE"
         }
       ],
@@ -1155,7 +1352,7 @@
         "aliases": [],
         "apiName": "BrowserlessInstance",
         "datasources": [],
-        "description": "A headless browserless server instance providing isolated browsing environments with optional Tor SOCKS5 proxying.",
+        "description": "A headless browserless runtime spun up for crawl execution.",
         "displayName": "Browserless Instance",
         "icon": {
           "color": "#2D72D2",
@@ -1165,12 +1362,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "containerImage": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContainerImage",
-            "rid": "ri.BrowserlessInstance.containerImage",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BrowserlessInstance.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cpuAllocation": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CpuAllocation",
+            "rid": "ri.BrowserlessInstance.cpuAllocation",
             "status": {
               "type": "active"
             },
@@ -1237,48 +1446,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "instanceName": {
+          "instanceType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InstanceName",
-            "rid": "ri.BrowserlessInstance.instanceName",
+            "displayName": "InstanceType",
+            "rid": "ri.BrowserlessInstance.instanceType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxSessions": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MaxSessions",
-            "rid": "ri.BrowserlessInstance.maxSessions",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "provisionedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ProvisionedAt",
-            "rid": "ri.BrowserlessInstance.provisionedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "torProxyEnabled": {
+          "isHealthy": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "TorProxyEnabled",
-            "rid": "ri.BrowserlessInstance.torProxyEnabled",
+            "displayName": "IsHealthy",
+            "rid": "ri.BrowserlessInstance.isHealthy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "memoryLimitMb": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MemoryLimitMb",
+            "rid": "ri.BrowserlessInstance.memoryLimitMb",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BrowserlessInstance.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BrowserlessInstance.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "spunUpAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SpunUpAt",
+            "rid": "ri.BrowserlessInstance.spunUpAt",
             "status": {
               "type": "active"
             },
@@ -1319,7 +1552,7 @@
     "CrawlEngine": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1328,28 +1561,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "operatingAgents",
-          "cardinality": "ONE",
-          "displayName": "operatingAgents",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BrowserAgent.agent-operates-engine.CrawlEngine",
+          "apiName": "dispatchedAgents",
+          "cardinality": "MANY",
+          "displayName": "dispatchedAgents",
+          "linkTypeRid": "ri.CrawlEngine.dispatches-to-agent.BrowserAgent",
           "objectTypeApiName": "BrowserAgent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceQueues",
+          "apiName": "frontierQueues",
           "cardinality": "MANY",
-          "displayName": "sourceQueues",
-          "linkTypeRid": "ri.CrawlEngine.engine-feeds-frontier.FrontierQueue",
+          "displayName": "frontierQueues",
+          "linkTypeRid": "ri.CrawlEngine.enqueues-to-frontier.FrontierQueue",
           "objectTypeApiName": "FrontierQueue",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "usedInstances",
-          "cardinality": "MANY",
-          "displayName": "usedInstances",
-          "linkTypeRid": "ri.CrawlEngine.engine-uses-browserless.BrowserlessInstance",
-          "objectTypeApiName": "BrowserlessInstance",
           "status": "ACTIVE"
         }
       ],
@@ -1357,7 +1581,7 @@
         "aliases": [],
         "apiName": "CrawlEngine",
         "datasources": [],
-        "description": "The core crawling engine responsible for fetching, rendering, parsing, and fingerprinting web content.",
+        "description": "The crawl execution engine that dispatches URLs to browser agents.",
         "displayName": "Crawl Engine",
         "icon": {
           "color": "#2D72D2",
@@ -1367,12 +1591,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "antibotEnabled": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AntibotEnabled",
-            "rid": "ri.CrawlEngine.antibotEnabled",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CrawlEngine.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1397,6 +1621,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CrawlEngine.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deployedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeployedAt",
+            "rid": "ri.CrawlEngine.deployedAt",
             "status": {
               "type": "active"
             },
@@ -1463,24 +1699,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastDeployedAt": {
+          "isDeployed": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastDeployedAt",
-            "rid": "ri.CrawlEngine.lastDeployedAt",
+            "displayName": "IsDeployed",
+            "rid": "ri.CrawlEngine.isDeployed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "renderTimeoutMs": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RenderTimeoutMs",
-            "rid": "ri.CrawlEngine.renderTimeoutMs",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CrawlEngine.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rateLimitPerSecond": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RateLimitPerSecond",
+            "rid": "ri.CrawlEngine.rateLimitPerSecond",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CrawlEngine.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1521,7 +1781,7 @@
     "CrawlResult": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1530,12 +1790,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceQueue",
+          "apiName": "producingAgent",
           "cardinality": "ONE",
-          "displayName": "sourceQueue",
+          "displayName": "producingAgent",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FrontierQueue.frontier-yields-result.CrawlResult",
-          "objectTypeApiName": "FrontierQueue",
+          "linkTypeRid": "ri.BrowserAgent.produces-result.CrawlResult",
+          "objectTypeApiName": "BrowserAgent",
           "status": "ACTIVE"
         }
       ],
@@ -1543,7 +1803,7 @@
         "aliases": [],
         "apiName": "CrawlResult",
         "datasources": [],
-        "description": "The extracted and parsed output from a single crawl operation, including content and metadata.",
+        "description": "The output artifact of a crawl execution, containing extracted content and metadata.",
         "displayName": "Crawl Result",
         "icon": {
           "color": "#2D72D2",
@@ -1553,6 +1813,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CrawlResult.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.CrawlResult.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "contentLengthBytes": {
             "dataType": {
               "type": "integer"
@@ -1613,12 +1897,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "extractedAt": {
+          "extractionConfidence": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "ExtractedAt",
-            "rid": "ri.CrawlResult.extractedAt",
+            "displayName": "ExtractionConfidence",
+            "rid": "ri.CrawlResult.extractionConfidence",
             "status": {
               "type": "active"
             },
@@ -1637,24 +1921,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "httpStatusCode": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "HttpStatusCode",
-            "rid": "ri.CrawlResult.httpStatusCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CrawlResult.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parseConfidence": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ParseConfidence",
-            "rid": "ri.CrawlResult.parseConfidence",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CrawlResult.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1667,6 +1951,18 @@
             },
             "displayName": "SourceUrl",
             "rid": "ri.CrawlResult.sourceUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusCode": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "StatusCode",
+            "rid": "ri.CrawlResult.statusCode",
             "status": {
               "type": "active"
             },
@@ -1707,7 +2003,7 @@
     "FrontierQueue": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1716,20 +2012,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "feedingEngines",
+          "apiName": "enqueuingEngine",
           "cardinality": "ONE",
-          "displayName": "feedingEngines",
+          "displayName": "enqueuingEngine",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CrawlEngine.engine-feeds-frontier.FrontierQueue",
+          "linkTypeRid": "ri.CrawlEngine.enqueues-to-frontier.FrontierQueue",
           "objectTypeApiName": "CrawlEngine",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "producedResults",
-          "cardinality": "MANY",
-          "displayName": "producedResults",
-          "linkTypeRid": "ri.FrontierQueue.frontier-yields-result.CrawlResult",
-          "objectTypeApiName": "CrawlResult",
           "status": "ACTIVE"
         }
       ],
@@ -1737,7 +2025,7 @@
         "aliases": [],
         "apiName": "FrontierQueue",
         "datasources": [],
-        "description": "A prioritized queue of URLs awaiting crawl, managed via WASM frontier modules.",
+        "description": "A queue of URLs awaiting crawl dispatch, managed by the WASM frontier module.",
         "displayName": "Frontier Queue",
         "icon": {
           "color": "#2D72D2",
@@ -1747,6 +2035,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FrontierQueue.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1831,12 +2131,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "priorityThreshold": {
+          "maxDepth": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "PriorityThreshold",
-            "rid": "ri.FrontierQueue.priorityThreshold",
+            "displayName": "MaxDepth",
+            "rid": "ri.FrontierQueue.maxDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FrontierQueue.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1849,6 +2161,30 @@
             },
             "displayName": "QueueDepth",
             "rid": "ri.FrontierQueue.queueDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FrontierQueue.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "seedUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SeedUrl",
+            "rid": "ri.FrontierQueue.seedUrl",
             "status": {
               "type": "active"
             },
@@ -1889,7 +2225,7 @@
     "LlmBrowserPipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1898,10 +2234,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "drivenAgents",
-          "cardinality": "MANY",
-          "displayName": "drivenAgents",
-          "linkTypeRid": "ri.LlmBrowserPipeline.pipeline-drives-agent.BrowserAgent",
+          "apiName": "augmentingAgent",
+          "cardinality": "ONE",
+          "displayName": "augmentingAgent",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BrowserAgent.augments-with-llm.LlmBrowserPipeline",
           "objectTypeApiName": "BrowserAgent",
           "status": "ACTIVE"
         }
@@ -1910,7 +2247,7 @@
         "aliases": [],
         "apiName": "LlmBrowserPipeline",
         "datasources": [],
-        "description": "A pipeline definition connecting LLM reasoning nodes to browser actions for autonomous web navigation.",
+        "description": "An AI-LLM-augmented browser pipeline combining WASM inference with browser automation.",
         "displayName": "LLM Browser Pipeline",
         "icon": {
           "color": "#2D72D2",
@@ -1920,6 +2257,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.LlmBrowserPipeline.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LlmBrowserPipeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1980,60 +2341,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isProduction": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsProduction",
-            "rid": "ri.LlmBrowserPipeline.isProduction",
+            "displayName": "IsActive",
+            "rid": "ri.LlmBrowserPipeline.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.LlmBrowserPipeline.lastModifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "nodeCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "NodeCount",
-            "rid": "ri.LlmBrowserPipeline.nodeCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pipelineName": {
+          "modelIdentifier": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PipelineName",
-            "rid": "ri.LlmBrowserPipeline.pipelineName",
+            "displayName": "ModelIdentifier",
+            "rid": "ri.LlmBrowserPipeline.modelIdentifier",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "toolCount": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LlmBrowserPipeline.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LlmBrowserPipeline.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tokenBudget": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ToolCount",
-            "rid": "ri.LlmBrowserPipeline.toolCount",
+            "displayName": "TokenBudget",
+            "rid": "ri.LlmBrowserPipeline.tokenBudget",
             "status": {
               "type": "active"
             },
@@ -2070,54 +2431,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "networkAwaiBrowserOrchestrationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "networkAwaiBrowserOrchestrationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.network-awai-browser-orchestration-to-repository-anchor.BrowserAgent",
+          "objectTypeApiName": "BrowserAgent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "networkAwaiBrowserOrchestrationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "networkAwaiBrowserOrchestrationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.network-awai-browser-orchestration-to-canonical-parent.BrowserAgent",
+          "objectTypeApiName": "BrowserAgent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppBrowser",
-    "description": "Ontology for the network-awai app-browser platform covering WASM browser agents, crawl engines, frontier queues, and LLM-driven browsing pipelines.",
-    "displayName": "App Browser Crawl Ontology",
+    "description": "Governed ontology for the network-awai/app-browser WASM browser-agent and crawler pipeline, covering frontier queues, crawl engines, browserless instances, LLM pipelines, and crawl results.",
+    "displayName": "Browser Orchestration Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-browser-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

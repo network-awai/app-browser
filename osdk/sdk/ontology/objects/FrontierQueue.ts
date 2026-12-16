@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CrawlEngine } from './CrawlEngine.js';
-import type { CrawlResult } from './CrawlResult.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +17,7 @@ import type {
 
 export namespace FrontierQueue {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,17 +25,25 @@ export namespace FrontierQueue {
     | 'governanceStatus'
     | 'isDraining'
     | 'lastEnqueueAt'
-    | 'priorityThreshold'
+    | 'maxDepth'
+    | 'ontologyVerificationState'
     | 'queueDepth'
+    | 'repositoryAnchorId'
+    | 'seedUrl'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly feedingEngines: $SingleLinkAccessor<CrawlEngine>;
-    readonly producedResults: CrawlResult.ObjectSet;
+    readonly enqueuingEngine: $SingleLinkAccessor<CrawlEngine>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +89,33 @@ export namespace FrontierQueue {
     /**
      *   property status: active
      *
-     *   display name: 'PriorityThreshold'
+     *   display name: 'MaxDepth'
      */
-    readonly priorityThreshold: $PropType['double'] | undefined;
+    readonly maxDepth: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'QueueDepth'
      */
     readonly queueDepth: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeedUrl'
+     */
+    readonly seedUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +158,7 @@ export interface FrontierQueue extends $ObjectTypeDefinition {
     strictProps: FrontierQueue.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FrontierQueue';
-    description: 'A prioritized queue of URLs awaiting crawl, managed via WASM frontier modules.';
+    description: 'A queue of URLs awaiting crawl dispatch, managed by the WASM frontier module.';
     displayName: 'Frontier Queue';
     icon: {
       type: 'blueprint';
@@ -141,19 +167,24 @@ export interface FrontierQueue extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      feedingEngines: $ObjectMetadata.Link<CrawlEngine, false>;
-      producedResults: $ObjectMetadata.Link<CrawlResult, true>;
+      enqueuingEngine: $ObjectMetadata.Link<CrawlEngine, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +230,33 @@ export interface FrontierQueue extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PriorityThreshold'
+       *   display name: 'MaxDepth'
        */
-      priorityThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      maxDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'QueueDepth'
        */
       queueDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeedUrl'
+       */
+      seedUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

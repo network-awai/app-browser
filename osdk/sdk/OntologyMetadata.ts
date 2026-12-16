@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/app-browser-crawl-ontology-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/network-awai-browser-orchestration-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.network-awai-app-browser-v1';
 /**

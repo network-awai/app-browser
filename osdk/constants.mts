@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "network-awai/app-browser" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-browser-v1" as const;
-export const ONTOLOGY_NAMESPACE = "network.awai.appbrowsercrawlontology" as const;
+export const ONTOLOGY_NAMESPACE = "network.awai.networkawaibrowserorchestration" as const;
 export const ONTOLOGY_API_NAME = "networkAwaiAppBrowser" as const;
-export const ONTOLOGY_DISPLAY_NAME = "App Browser Crawl Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the network-awai app-browser platform covering WASM browser agents, crawl engines, frontier queues, and LLM-driven browsing pipelines." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/app-browser-crawl-ontology-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Browser Orchestration Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for the network-awai/app-browser WASM browser-agent and crawler pipeline, covering frontier queues, crawl engines, browserless instances, LLM pipelines, and crawl results." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "networkAwaiBrowserOrchestrationToRepositoryAnchor",
+    "fromObject": "BrowserAgent",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "networkAwaiBrowserOrchestrationToCanonicalParent",
+    "fromObject": "BrowserAgent",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 15 as const;
+export const SDK_PACKAGE_NAME = "@itonami/network-awai-browser-orchestration-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -18,23 +40,23 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "BrowserAgent": "entityId",
+  "BrowserlessInstance": "entityId",
   "CrawlEngine": "entityId",
   "FrontierQueue": "entityId",
-  "CrawlResult": "entityId",
-  "BrowserlessInstance": "entityId",
-  "LlmBrowserPipeline": "entityId"
+  "LlmBrowserPipeline": "entityId",
+  "CrawlResult": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "provision-browser-agent": {
     "objectType": "BrowserAgent",
     "primaryKey": "entityId"
   },
-  "enqueue-crawl-url": {
-    "objectType": "FrontierQueue",
-    "primaryKey": "entityId"
-  },
   "deploy-crawl-engine": {
     "objectType": "CrawlEngine",
+    "primaryKey": "entityId"
+  },
+  "enqueue-crawl-url": {
+    "objectType": "FrontierQueue",
     "primaryKey": "entityId"
   },
   "spin-up-browserless": {

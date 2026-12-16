@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology network.awai.appbrowsercrawlontology.ontology
+(ontology network.awai.networkawaibrowserorchestration.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-browser")
-  (:iri-base "https://itonami.cloud/ns/app-browser-crawl-ontology#")
+  (:iri-base "https://itonami.cloud/ns/network-awai-browser-orchestration#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :app-browser-crawl-ontology/BrowserAgent
+  (class :network-awai-browser-orchestration/BrowserAgent
     (:extends [:kotoba/Resource])
-    (:implements [:app-browser-crawl-ontology/DomainGovernedArtifact])
-    (:primary-key :app-browser-crawl-ontology/entityId)
-    (:required [:app-browser-crawl-ontology/entityId :app-browser-crawl-ontology/agentName :app-browser-crawl-ontology/wasmModulePath :app-browser-crawl-ontology/llmModelId :app-browser-crawl-ontology/isActive :app-browser-crawl-ontology/lastHeartbeat])
-    (:invariant "A BrowserAgent must transition through provisioned -> active -> draining -> retired states; no agent may skip the active state.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :network-awai-browser-orchestration/entityId)
+    (:required [:network-awai-browser-orchestration/entityId :network-awai-browser-orchestration/agentVersion :network-awai-browser-orchestration/wasmModulePath :network-awai-browser-orchestration/isActive :network-awai-browser-orchestration/lastHeartbeat :network-awai-browser-orchestration/provisionedAt])
+    (:invariant "A BrowserAgent must transition through provisioned → active → draining → retired states; no direct skip from provisioned to retired.")
     (:meaning "governs"))
 
-  (class :app-browser-crawl-ontology/CrawlEngine
+  (class :network-awai-browser-orchestration/BrowserlessInstance
     (:extends [:kotoba/Resource])
-    (:implements [:app-browser-crawl-ontology/DomainGovernedArtifact])
-    (:primary-key :app-browser-crawl-ontology/entityId)
-    (:required [:app-browser-crawl-ontology/entityId :app-browser-crawl-ontology/engineVersion :app-browser-crawl-ontology/concurrencyLimit :app-browser-crawl-ontology/renderTimeoutMs :app-browser-crawl-ontology/antibotEnabled :app-browser-crawl-ontology/lastDeployedAt])
-    (:invariant "Every URL in a FrontierQueue must have a unique sourceUrl; duplicate enqueues are rejected at the queue boundary.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :network-awai-browser-orchestration/entityId)
+    (:required [:network-awai-browser-orchestration/entityId :network-awai-browser-orchestration/instanceType :network-awai-browser-orchestration/cpuAllocation :network-awai-browser-orchestration/memoryLimitMb :network-awai-browser-orchestration/isHealthy :network-awai-browser-orchestration/spunUpAt])
+    (:invariant "URLs enqueued to a FrontierQueue must pass the validationDigest check before admission; invalid digests are rejected.")
+    (:meaning "gates"))
+
+  (class :network-awai-browser-orchestration/CrawlEngine
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :network-awai-browser-orchestration/entityId)
+    (:required [:network-awai-browser-orchestration/entityId :network-awai-browser-orchestration/engineVersion :network-awai-browser-orchestration/concurrencyLimit :network-awai-browser-orchestration/rateLimitPerSecond :network-awai-browser-orchestration/isDeployed :network-awai-browser-orchestration/deployedAt])
+    (:invariant "BrowserlessInstance egress is permitted only when the green-cross ADR-2608130100 posture flag is set to true.")
     (:meaning "constrains"))
 
-  (class :app-browser-crawl-ontology/FrontierQueue
+  (class :network-awai-browser-orchestration/FrontierQueue
     (:extends [:kotoba/Resource])
-    (:implements [:app-browser-crawl-ontology/DomainGovernedArtifact])
-    (:primary-key :app-browser-crawl-ontology/entityId)
-    (:required [:app-browser-crawl-ontology/entityId :app-browser-crawl-ontology/queueDepth :app-browser-crawl-ontology/priorityThreshold :app-browser-crawl-ontology/isDraining :app-browser-crawl-ontology/lastEnqueueAt])
-    (:invariant "Each CrawlResult must record exactly one sourceUrl and one extractedAt timestamp; results without provenance are invalid.")
-    (:meaning "tracks"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :network-awai-browser-orchestration/entityId)
+    (:required [:network-awai-browser-orchestration/entityId :network-awai-browser-orchestration/queueDepth :network-awai-browser-orchestration/maxDepth :network-awai-browser-orchestration/isDraining :network-awai-browser-orchestration/lastEnqueueAt :network-awai-browser-orchestration/seedUrl])
+    (:invariant "An LlmBrowserPipeline must be bound to exactly one BrowserAgent via the augmentingAgent link; orphaned pipelines are invalid.")
+    (:meaning "binds"))
 
-  (class :app-browser-crawl-ontology/CrawlResult
+  (class :network-awai-browser-orchestration/LlmBrowserPipeline
     (:extends [:kotoba/Resource])
-    (:implements [:app-browser-crawl-ontology/DomainGovernedArtifact])
-    (:primary-key :app-browser-crawl-ontology/entityId)
-    (:required [:app-browser-crawl-ontology/entityId :app-browser-crawl-ontology/sourceUrl :app-browser-crawl-ontology/httpStatusCode :app-browser-crawl-ontology/contentLengthBytes :app-browser-crawl-ontology/parseConfidence :app-browser-crawl-ontology/extractedAt])
-    (:invariant "A BrowserlessInstance with torProxyEnabled=true must not share sessions with instances where torProxyEnabled=false.")
-    (:meaning "enforces"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :network-awai-browser-orchestration/entityId)
+    (:required [:network-awai-browser-orchestration/entityId :network-awai-browser-orchestration/modelIdentifier :network-awai-browser-orchestration/tokenBudget :network-awai-browser-orchestration/isActive :network-awai-browser-orchestration/activatedAt])
+    (:invariant "Every CrawlResult must trace back to a BrowserAgent that produced it; results without provenance are quarantined.")
+    (:meaning "traces"))
 
-  (class :app-browser-crawl-ontology/BrowserlessInstance
+  (class :network-awai-browser-orchestration/CrawlResult
     (:extends [:kotoba/Resource])
-    (:implements [:app-browser-crawl-ontology/DomainGovernedArtifact])
-    (:primary-key :app-browser-crawl-ontology/entityId)
-    (:required [:app-browser-crawl-ontology/entityId :app-browser-crawl-ontology/instanceName :app-browser-crawl-ontology/torProxyEnabled :app-browser-crawl-ontology/maxSessions :app-browser-crawl-ontology/containerImage :app-browser-crawl-ontology/provisionedAt])
-    (:invariant "An LlmBrowserPipeline marked isProduction=true must have nodeCount >= 1 and toolCount >= 1; empty pipelines cannot be promoted.")
-    (:meaning "governs"))
-
-  (class :app-browser-crawl-ontology/LlmBrowserPipeline
-    (:extends [:kotoba/Resource])
-    (:implements [:app-browser-crawl-ontology/DomainGovernedArtifact])
-    (:primary-key :app-browser-crawl-ontology/entityId)
-    (:required [:app-browser-crawl-ontology/entityId :app-browser-crawl-ontology/pipelineName :app-browser-crawl-ontology/nodeCount :app-browser-crawl-ontology/toolCount :app-browser-crawl-ontology/isProduction :app-browser-crawl-ontology/lastModifiedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :network-awai-browser-orchestration/entityId)
+    (:required [:network-awai-browser-orchestration/entityId :network-awai-browser-orchestration/sourceUrl :network-awai-browser-orchestration/statusCode :network-awai-browser-orchestration/contentLengthBytes :network-awai-browser-orchestration/extractionConfidence :network-awai-browser-orchestration/completedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A pipeline definition connecting LLM reasoning nodes to browser actions for autonomous web navigation."))
+    (:meaning "The output artifact of a crawl execution, containing extracted content and metadata."))
 
-  (relation :app-browser-crawl-ontology/agentOperatesEngine
-    (:from :app-browser-crawl-ontology/BrowserAgent)
-    (:to :app-browser-crawl-ontology/CrawlEngine)
-    (:foreign-key :app-browser-crawl-ontology/entityId))
+  (relation :network-awai-browser-orchestration/dispatchesToAgent
+    (:from :network-awai-browser-orchestration/CrawlEngine)
+    (:to :network-awai-browser-orchestration/BrowserAgent)
+    (:foreign-key :network-awai-browser-orchestration/entityId))
 
-  (relation :app-browser-crawl-ontology/engineFeedsFrontier
-    (:from :app-browser-crawl-ontology/CrawlEngine)
-    (:to :app-browser-crawl-ontology/FrontierQueue)
-    (:foreign-key :app-browser-crawl-ontology/entityId))
+  (relation :network-awai-browser-orchestration/enqueuesToFrontier
+    (:from :network-awai-browser-orchestration/CrawlEngine)
+    (:to :network-awai-browser-orchestration/FrontierQueue)
+    (:foreign-key :network-awai-browser-orchestration/entityId))
 
-  (relation :app-browser-crawl-ontology/frontierYieldsResult
-    (:from :app-browser-crawl-ontology/FrontierQueue)
-    (:to :app-browser-crawl-ontology/CrawlResult)
-    (:foreign-key :app-browser-crawl-ontology/entityId))
+  (relation :network-awai-browser-orchestration/runsOnInstance
+    (:from :network-awai-browser-orchestration/BrowserAgent)
+    (:to :network-awai-browser-orchestration/BrowserlessInstance)
+    (:foreign-key :network-awai-browser-orchestration/entityId))
 
-  (relation :app-browser-crawl-ontology/engineUsesBrowserless
-    (:from :app-browser-crawl-ontology/CrawlEngine)
-    (:to :app-browser-crawl-ontology/BrowserlessInstance)
-    (:foreign-key :app-browser-crawl-ontology/entityId))
+  (relation :network-awai-browser-orchestration/augmentsWithLlm
+    (:from :network-awai-browser-orchestration/BrowserAgent)
+    (:to :network-awai-browser-orchestration/LlmBrowserPipeline)
+    (:foreign-key :network-awai-browser-orchestration/entityId))
 
-  (relation :app-browser-crawl-ontology/pipelineDrivesAgent
-    (:from :app-browser-crawl-ontology/LlmBrowserPipeline)
-    (:to :app-browser-crawl-ontology/BrowserAgent)
-    (:foreign-key :app-browser-crawl-ontology/entityId))
+  (relation :network-awai-browser-orchestration/producesResult
+    (:from :network-awai-browser-orchestration/BrowserAgent)
+    (:to :network-awai-browser-orchestration/CrawlResult)
+    (:foreign-key :network-awai-browser-orchestration/entityId))
 
-  (action :app-browser-crawl-ontology/provision-browser-agent
-    (:target :app-browser-crawl-ontology/BrowserAgent)
+  (cross-relation :network-awai-browser-orchestration/networkAwaiBrowserOrchestrationToRepositoryAnchor
+    (:from :network-awai-browser-orchestration/BrowserAgent)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :network-awai-browser-orchestration/repositoryAnchorId))
+
+  (cross-relation :network-awai-browser-orchestration/networkAwaiBrowserOrchestrationToCanonicalParent
+    (:from :network-awai-browser-orchestration/BrowserAgent)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :network-awai-browser-orchestration/canonicalTargetId))
+
+  (action :network-awai-browser-orchestration/provision-browser-agent
+    (:target :network-awai-browser-orchestration/BrowserAgent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Provision a new WASM browser agent instance with LLM model binding and WASM module assignment."))
+    (:meaning "Provision a new WASM browser agent instance and register it in the ontology."))
 
-  (action :app-browser-crawl-ontology/enqueue-crawl-url
-    (:target :app-browser-crawl-ontology/FrontierQueue)
+  (action :network-awai-browser-orchestration/deploy-crawl-engine
+    (:target :network-awai-browser-orchestration/CrawlEngine)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Add a new URL to the frontier queue with priority scoring based on domain authority and freshness."))
+    (:meaning "Deploy a crawl engine with specified concurrency and rate-limit parameters."))
 
-  (action :app-browser-crawl-ontology/deploy-crawl-engine
-    (:target :app-browser-crawl-ontology/CrawlEngine)
+  (action :network-awai-browser-orchestration/enqueue-crawl-url
+    (:target :network-awai-browser-orchestration/FrontierQueue)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Deploy or update a crawl engine version with updated concurrency limits and antibot configuration."))
+    (:meaning "Add a URL to the frontier queue for subsequent crawl dispatch."))
 
-  (action :app-browser-crawl-ontology/spin-up-browserless
-    (:target :app-browser-crawl-ontology/BrowserlessInstance)
+  (action :network-awai-browser-orchestration/spin-up-browserless
+    (:target :network-awai-browser-orchestration/BrowserlessInstance)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Provision a new browserless server instance with optional Tor SOCKS5 proxy configuration."))
+    (:meaning "Spin up a new headless browserless runtime with specified resource allocations."))
 
-  (action :app-browser-crawl-ontology/activate-llm-pipeline
-    (:target :app-browser-crawl-ontology/LlmBrowserPipeline)
+  (action :network-awai-browser-orchestration/activate-llm-pipeline
+    (:target :network-awai-browser-orchestration/LlmBrowserPipeline)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Activate or promote an LLM browser pipeline to production status for autonomous browsing."))
+    (:meaning "Activate an LLM-augmented browser pipeline with validation digest binding."))
 
 )

@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace provisionBrowserAgent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    agentName: {
-      displayName: 'AgentName';
+    agentVersion: {
+      displayName: 'AgentVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -50,7 +56,7 @@ export namespace provisionBrowserAgent {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
     lastHeartbeat: {
@@ -59,10 +65,22 @@ export namespace provisionBrowserAgent {
       nullable: true;
       type: 'timestamp';
     };
-    llmModelId: {
-      displayName: 'LlmModelId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    provisionedAt: {
+      displayName: 'ProvisionedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,12 @@ export namespace provisionBrowserAgent {
   };
 
   /**
-   * Provision a new WASM browser agent instance with LLM model binding and WASM module assignment.
+   * Provision a new WASM browser agent instance and register it in the ontology.
    */
   export interface Params {
-    readonly agentName: ActionParam.PrimitiveType<'string'>;
+    readonly agentVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,11 +121,15 @@ export namespace provisionBrowserAgent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
     readonly lastHeartbeat?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly llmModelId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly provisionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace provisionBrowserAgent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Provision a new WASM browser agent instance with LLM model binding and WASM module assignment.
+     * Provision a new WASM browser agent instance and register it in the ontology.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: provisionBrowserAgent.Params,
@@ -132,21 +156,24 @@ export namespace provisionBrowserAgent {
 }
 
 /**
- * Provision a new WASM browser agent instance with LLM model binding and WASM module assignment.
+ * Provision a new WASM browser agent instance and register it in the ontology.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} agentName
+ * @param {ActionParam.PrimitiveType<"string">} agentVersion
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastHeartbeat]
- * @param {ActionParam.PrimitiveType<"string">} llmModelId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [provisionedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} wasmModulePath
@@ -154,7 +181,7 @@ export namespace provisionBrowserAgent {
 export interface provisionBrowserAgent extends ActionDefinition<provisionBrowserAgent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'provisionBrowserAgent';
-    description: 'Provision a new WASM browser agent instance with LLM model binding and WASM module assignment.';
+    description: 'Provision a new WASM browser agent instance and register it in the ontology.';
     displayName: 'Provision Browser Agent';
     modifiedEntities: {
       BrowserAgent: {

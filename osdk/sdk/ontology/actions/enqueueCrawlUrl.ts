@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enqueueCrawlUrl {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,17 +59,35 @@ export namespace enqueueCrawlUrl {
       nullable: true;
       type: 'timestamp';
     };
-    priorityThreshold: {
-      displayName: 'PriorityThreshold';
+    maxDepth: {
+      displayName: 'MaxDepth';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     queueDepth: {
       displayName: 'QueueDepth';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    seedUrl: {
+      displayName: 'SeedUrl';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,11 @@ export namespace enqueueCrawlUrl {
   };
 
   /**
-   * Add a new URL to the frontier queue with priority scoring based on domain authority and freshness.
+   * Add a URL to the frontier queue for subsequent crawl dispatch.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,9 +123,15 @@ export namespace enqueueCrawlUrl {
 
     readonly lastEnqueueAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly priorityThreshold: ActionParam.PrimitiveType<'double'>;
+    readonly maxDepth: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly queueDepth: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly seedUrl?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace enqueueCrawlUrl {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Add a new URL to the frontier queue with priority scoring based on domain authority and freshness.
+     * Add a URL to the frontier queue for subsequent crawl dispatch.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enqueueCrawlUrl.Params,
@@ -124,12 +156,13 @@ export namespace enqueueCrawlUrl {
 }
 
 /**
- * Add a new URL to the frontier queue with priority scoring based on domain authority and freshness.
+ * Add a URL to the frontier queue for subsequent crawl dispatch.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -137,15 +170,18 @@ export namespace enqueueCrawlUrl {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isDraining
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastEnqueueAt]
- * @param {ActionParam.PrimitiveType<"double">} priorityThreshold
+ * @param {ActionParam.PrimitiveType<"integer">} maxDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} queueDepth
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [seedUrl]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enqueueCrawlUrl extends ActionDefinition<enqueueCrawlUrl.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enqueueCrawlUrl';
-    description: 'Add a new URL to the frontier queue with priority scoring based on domain authority and freshness.';
+    description: 'Add a URL to the frontier queue for subsequent crawl dispatch.';
     displayName: 'Enqueue Crawl URL';
     modifiedEntities: {
       FrontierQueue: {

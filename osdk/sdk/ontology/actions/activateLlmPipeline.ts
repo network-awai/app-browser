@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateLlmPipeline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,32 +53,32 @@ export namespace activateLlmPipeline {
       nullable: false;
       type: 'string';
     };
-    isProduction: {
-      displayName: 'IsProduction';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastModifiedAt: {
-      displayName: 'LastModifiedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    nodeCount: {
-      displayName: 'NodeCount';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'boolean';
     };
-    pipelineName: {
-      displayName: 'PipelineName';
+    modelIdentifier: {
+      displayName: 'ModelIdentifier';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    toolCount: {
-      displayName: 'ToolCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tokenBudget: {
+      displayName: 'TokenBudget';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -86,9 +98,13 @@ export namespace activateLlmPipeline {
   };
 
   /**
-   * Activate or promote an LLM browser pipeline to production status for autonomous browsing.
+   * Activate an LLM-augmented browser pipeline with validation digest binding.
    */
   export interface Params {
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +115,15 @@ export namespace activateLlmPipeline {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isProduction?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly modelIdentifier: ActionParam.PrimitiveType<'string'>;
 
-    readonly nodeCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pipelineName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly toolCount: ActionParam.PrimitiveType<'integer'>;
+    readonly tokenBudget: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace activateLlmPipeline {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activate or promote an LLM browser pipeline to production status for autonomous browsing.
+     * Activate an LLM-augmented browser pipeline with validation digest binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateLlmPipeline.Params,
@@ -132,29 +148,31 @@ export namespace activateLlmPipeline {
 }
 
 /**
- * Activate or promote an LLM browser pipeline to production status for autonomous browsing.
+ * Activate an LLM-augmented browser pipeline with validation digest binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isProduction]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
- * @param {ActionParam.PrimitiveType<"integer">} nodeCount
- * @param {ActionParam.PrimitiveType<"string">} pipelineName
- * @param {ActionParam.PrimitiveType<"integer">} toolCount
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} modelIdentifier
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} tokenBudget
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateLlmPipeline extends ActionDefinition<activateLlmPipeline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateLlmPipeline';
-    description: 'Activate or promote an LLM browser pipeline to production status for autonomous browsing.';
+    description: 'Activate an LLM-augmented browser pipeline with validation digest binding.';
     displayName: 'Activate LLM Pipeline';
     modifiedEntities: {
       LlmBrowserPipeline: {

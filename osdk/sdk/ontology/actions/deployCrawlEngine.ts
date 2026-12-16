@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployCrawlEngine {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    antibotEnabled: {
-      displayName: 'AntibotEnabled';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     concurrencyLimit: {
       displayName: 'ConcurrencyLimit';
@@ -27,6 +27,12 @@ export namespace deployCrawlEngine {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    deployedAt: {
+      displayName: 'DeployedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -59,17 +65,29 @@ export namespace deployCrawlEngine {
       nullable: false;
       type: 'string';
     };
-    lastDeployedAt: {
-      displayName: 'LastDeployedAt';
+    isDeployed: {
+      displayName: 'IsDeployed';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    renderTimeoutMs: {
-      displayName: 'RenderTimeoutMs';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    rateLimitPerSecond: {
+      displayName: 'RateLimitPerSecond';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,16 @@ export namespace deployCrawlEngine {
   };
 
   /**
-   * Deploy or update a crawl engine version with updated concurrency limits and antibot configuration.
+   * Deploy a crawl engine with specified concurrency and rate-limit parameters.
    */
   export interface Params {
-    readonly antibotEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly concurrencyLimit: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +125,13 @@ export namespace deployCrawlEngine {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastDeployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isDeployed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly renderTimeoutMs: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rateLimitPerSecond: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace deployCrawlEngine {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Deploy or update a crawl engine version with updated concurrency limits and antibot configuration.
+     * Deploy a crawl engine with specified concurrency and rate-limit parameters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployCrawlEngine.Params,
@@ -132,29 +156,32 @@ export namespace deployCrawlEngine {
 }
 
 /**
- * Deploy or update a crawl engine version with updated concurrency limits and antibot configuration.
+ * Deploy a crawl engine with specified concurrency and rate-limit parameters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [antibotEnabled]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} concurrencyLimit
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deployedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} engineVersion
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastDeployedAt]
- * @param {ActionParam.PrimitiveType<"integer">} renderTimeoutMs
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeployed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} rateLimitPerSecond
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deployCrawlEngine extends ActionDefinition<deployCrawlEngine.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployCrawlEngine';
-    description: 'Deploy or update a crawl engine version with updated concurrency limits and antibot configuration.';
+    description: 'Deploy a crawl engine with specified concurrency and rate-limit parameters.';
     displayName: 'Deploy Crawl Engine';
     modifiedEntities: {
       CrawlEngine: {

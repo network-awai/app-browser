@@ -290,7 +290,7 @@ export const actions: readonly ActionSpec[] = [
     description: "Renames a profile or turns sync on or off.",
     params: ["displayName", "syncEnabled"],
     // Turning sync on sends browsing data to the sync service: external transmission of personal data.
-    consent: (p) => ({ reversible: true, impactScope: "external", externalTransmission: p.syncEnabled === true, personalData: p.syncEnabled === true }),
+    consent: (p) => ({ reversible: true, impactScope: p.syncEnabled === true ? "external" : "self", externalTransmission: p.syncEnabled === true, personalData: p.syncEnabled === true }),
   },
   {
     apiName: "clear-browsing-data",

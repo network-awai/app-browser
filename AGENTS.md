@@ -191,3 +191,13 @@ interface darkweb-engine {
     darkweb-crawl, darkweb-fetch, phishing-score, list-phishing-alerts
 }
 ```
+
+## App UI (Tauri v3 Android, `network.awai.burauza`)
+
+- Screens live in `src/screens/` (ブラウザ / タブ / ブックマーク / 履歴 / ダウンロード / 設定). They read and write only through the generated SDK (`@burauza/osdk` → `osdk/sdk`) with `@osdk/react` hooks. No `fetch`, no second data model, no copied types. The crawler namespace (`provider/`, `appview/`) has no UI.
+- `src/osdk/localEngine.ts` is the on-device adapter (same shape as app-kensaku): it answers the Foundry v2 REST subset in-process from `osdk/runtime.mts` + `osdk/ontology-metadata.json` and persists to `localStorage` (`network.awai.burauza:ontology`).
+- Renderer: the OS WebView (Tauri `wry` on Android System WebView), not the kotoba-lang/browser engine. Egress is off (Green-Cross, no INTERNET permission), so page content is not fetched; the page view shows that notice while tabs, history, bookmarks, downloads and site permissions are kept on the device.
+- KOTOBA-164: allowing location, camera, microphone or clipboard for a site, and turning on sync for a profile, show the consent dialog first; refusing sends nothing.
+- Cross-app jumps go through the Awai Shell / Android explicit intent (`src/osdk/shell.ts`, `AwaiShellPlugin.kt`): search words → 検索 (kensaku `SearchQuery`), finished downloads → 保存 (hozon `File`), profile owner → 連絡先 (renrakusaki `Person`). Other apps are never embedded.
+- Tests: `pnpm test` (component tests per screen with synthetic data, plus `test/reachability.test.ts`: every action and Function must be used by the UI). `pnpm --dir osdk run check` stays the ontology gate. CI runs on the Awai-side runner (gad).
+- APK: `pnpm build && pnpm tauri android build --apk --debug --target x86_64` (debug signer only, no release signing).

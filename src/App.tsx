@@ -6,12 +6,13 @@ import { NEW_TAB_URL, PROFILE_ID, WINDOW_ID, hostOfUrl } from "./osdk/burauza.js
 import type { LocalOntologyEngine } from "./osdk/localEngine.js";
 import type { ShellHost } from "./osdk/shell.js";
 import { BookmarksScreen } from "./screens/BookmarksScreen.js";
-import { BrowserScreen } from "./screens/BrowserScreen.js";
+import { BrowserScreen, type OpenRequest } from "./screens/BrowserScreen.js";
 import { DownloadsScreen } from "./screens/DownloadsScreen.js";
 import { HistoryScreen } from "./screens/HistoryScreen.js";
 import { SettingsScreen } from "./screens/SettingsScreen.js";
 import { TabsScreen } from "./screens/TabsScreen.js";
 import { AwaiProvider, useAwai } from "./ui/AwaiContext.js";
+import { useLaunchTargets } from "./ui/useLaunchTargets.js";
 import { newId, useRunAction } from "./ui/useRunAction.js";
 
 export type Screen = "browser" | "tabs" | "bookmarks" | "history" | "downloads" | "settings";
@@ -144,6 +145,12 @@ function BrowserProvider({ children, screen, setScreen }: { children: ReactNode;
 function Workspace({ initialUrl }: { initialUrl?: string }) {
   const { status, engine } = useAwai();
   const [screen, setScreen] = useState<Screen>("browser");
+  const [request, setRequest] = useState<OpenRequest | undefined>(initialUrl ? { text: initialUrl, nonce: 1 } : undefined);
+  useLaunchTargets((t) => {
+    if (!t.text) return;
+    setScreen("browser");
+    setRequest({ text: t.text, nonce: Date.now() });
+  });
   useEffect(() => {
     document.title = `ブラウザ — ${SCREENS.find(([s]) => s === screen)?.[1] ?? ""}`;
   }, [screen]);
@@ -160,7 +167,7 @@ function Workspace({ initialUrl }: { initialUrl?: string }) {
           </p>
         ) : null}
         <main>
-          {screen === "browser" ? <BrowserScreen initialUrl={initialUrl} /> : null}
+          {screen === "browser" ? <BrowserScreen request={request} /> : null}
           {screen === "tabs" ? <TabsScreen /> : null}
           {screen === "bookmarks" ? <BookmarksScreen /> : null}
           {screen === "history" ? <HistoryScreen /> : null}

@@ -1,7 +1,7 @@
 // 設定: site permissions (allow asks for consent first: the site receives
 // data), profiles (sync asks for consent first), sample data. Clearing
 // browsing data lives on the 履歴 screen.
-import { useOsdkClient, useOsdkObjects } from "@osdk/react";
+import { useObservableClient, useOsdkClient, useOsdkObjects } from "@osdk/react";
 import { useState } from "react";
 import { Profile, SitePermission, createProfile, deleteProfile, grantSitePermission, revokeSitePermission, updateProfile, updateSitePermission } from "@burauza/osdk";
 import { PERMISSION_KINDS, PERMISSION_SETTINGS, PERSONAL_DATA_PERMISSIONS } from "../../osdk/ontology-spec.mts";
@@ -253,6 +253,7 @@ function ProfilesSection() {
 
 function SampleSection() {
   const client = useOsdkClient();
+  const observable = useObservableClient();
   const { setStatus } = useAwai();
   return (
     <section className="awai-card" aria-labelledby="sample-title">
@@ -265,6 +266,8 @@ function SampleSection() {
         className="awai-button awai-button--tonal"
         onClick={async () => {
           const n = await loadSample(client);
+          // The sample is written with the plain client; refresh what the screens show.
+          await observable.invalidateAll();
           setStatus(n > 0 ? `サンプルを${n}件入れました。` : "サンプルはもう入っています。");
         }}
       >

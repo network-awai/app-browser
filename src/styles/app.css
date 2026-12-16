@@ -36,3 +36,4 @@ html, body { margin: 0; background: var(--awai-background, #fff); }
 .app-url { overflow-wrap: anywhere; }
 .app-page { min-block-size: 40vh; display: flex; flex-direction: column; gap: 12px; }
 .app-profile { border-block-end: 1px solid var(--awai-border); padding-block-end: 12px; }
+main { padding-block-end: 96px; }

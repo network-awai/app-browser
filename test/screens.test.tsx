@@ -204,3 +204,23 @@ describe("設定 screen", () => {
     await screen.findByText("サンプルはもう入っています。");
   });
 });
+
+describe("handed over while running", () => {
+  it("opens an address another app sends when the app comes back to the front", async () => {
+    const { pending } = await renderApp();
+    await nav("履歴");
+    pending.push({ objectType: "Tab", text: "https://example.org/travel-checklist" });
+    fireEvent(window, new Event("focus"));
+    expect(await screen.findByText(/ページの中身は読み込みません/)).toBeInTheDocument();
+    expect(screen.getAllByText("https://example.org/travel-checklist").length).toBeGreaterThan(0);
+  });
+
+  it("shows the sample right away after loading it", async () => {
+    await renderApp({ sample: false });
+    await nav("設定");
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "サンプルデータを入れる" }));
+    expect(await screen.findByRole("combobox", { name: "https://news.example.orgの通知" })).toBeInTheDocument();
+    expect(await screen.findByText(/家族（サンプル）/)).toBeInTheDocument();
+  });
+});

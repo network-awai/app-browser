@@ -22,7 +22,13 @@ import { FOLDER_BAR, FOLDER_MOBILE, NEW_TAB_URL, hostOfUrl, toUrl } from "../osd
 import { useAwai } from "../ui/AwaiContext.js";
 import { newId, nowIso, useRunAction } from "../ui/useRunAction.js";
 
-export function BrowserScreen({ initialUrl }: { initialUrl?: string }) {
+/** An address handed over by another app (or at launch); `nonce` makes a repeat count. */
+export interface OpenRequest {
+  readonly text: string;
+  readonly nonce: number;
+}
+
+export function BrowserScreen({ request }: { request?: OpenRequest }) {
   const { windowId, navigate, incognito, go } = useBrowser();
   const { openApp, setStatus } = useAwai();
   const tabs = useOsdkObjects(Tab, { where: { windowId: { $eq: windowId ?? "-" } } });
@@ -31,14 +37,15 @@ export function BrowserScreen({ initialUrl }: { initialUrl?: string }) {
   const [text, setText] = useState("");
   const [editing, setEditing] = useState(false);
   const listId = useId();
-  const handed = useRef(false);
+  const handed = useRef(0);
 
   useEffect(() => {
-    if (initialUrl && !handed.current && windowId) {
-      handed.current = true;
-      void navigate(initialUrl);
-    }
-  }, [initialUrl, navigate, windowId]);
+    if (!request || handed.current === request.nonce || !windowId) return;
+    handed.current = request.nonce;
+    const url = toUrl(request.text);
+    if (url) void navigate(url);
+    else setText(request.text);
+  }, [request, navigate, windowId]);
 
   useEffect(() => {
     if (!editing) setText(active && active.url !== NEW_TAB_URL ? (active.url ?? "") : "");
@@ -141,7 +148,7 @@ function NewTabPage() {
   const bar = useOsdkFunction(bookmarksInFolder, { params: { folderId: FOLDER_BAR, recursive: false }, dependsOn: [Bookmark] });
   const keys = (bar.data ?? []).map((b) => String(b.$primaryKey));
   const marks = useOsdkObjects(Bookmark, { where: { bookmarkId: { $in: keys.length ? keys : ["-"] } }, orderBy: { position: "asc" } });
-  const recent = useOsdkObjects(HistoryEntry, { orderBy: { visitedAt: "desc" }, pageSize: 6 });
+  const recent = useOsdkObjects(HistoryEntry, { where: { url: { $ne: NEW_TAB_URL } }, orderBy: { visitedAt: "desc" }, pageSize: 6 });
   return (
     <div className="awai-stack">
       <h2 className="awai-heading">新しいタブ</h2>

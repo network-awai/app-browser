@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrawlEngine } from './CrawlEngine.js';
+import type { BrowserAgent } from './BrowserAgent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,39 @@ import type {
 
 export namespace BrowserlessInstance {
   export type PropertyKeys =
-    | 'containerImage'
+    | 'canonicalTargetId'
+    | 'cpuAllocation'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'instanceName'
-    | 'maxSessions'
-    | 'provisionedAt'
-    | 'torProxyEnabled'
+    | 'instanceType'
+    | 'isHealthy'
+    | 'memoryLimitMb'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'spunUpAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly providingEngines: $SingleLinkAccessor<CrawlEngine>;
+    readonly hostingAgent: $SingleLinkAccessor<BrowserAgent>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContainerImage'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly containerImage: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CpuAllocation'
+     */
+    readonly cpuAllocation: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +83,39 @@ export namespace BrowserlessInstance {
     /**
      *   property status: active
      *
-     *   display name: 'InstanceName'
+     *   display name: 'InstanceType'
      */
-    readonly instanceName: $PropType['string'] | undefined;
+    readonly instanceType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxSessions'
+     *   display name: 'IsHealthy'
      */
-    readonly maxSessions: $PropType['integer'] | undefined;
+    readonly isHealthy: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionedAt'
+     *   display name: 'MemoryLimitMb'
      */
-    readonly provisionedAt: $PropType['timestamp'] | undefined;
+    readonly memoryLimitMb: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TorProxyEnabled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly torProxyEnabled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpunUpAt'
+     */
+    readonly spunUpAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface BrowserlessInstance extends $ObjectTypeDefinition {
     strictProps: BrowserlessInstance.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BrowserlessInstance';
-    description: 'A headless browserless server instance providing isolated browsing environments with optional Tor SOCKS5 proxying.';
+    description: 'A headless browserless runtime spun up for crawl execution.';
     displayName: 'Browserless Instance';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface BrowserlessInstance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      providingEngines: $ObjectMetadata.Link<CrawlEngine, false>;
+      hostingAgent: $ObjectMetadata.Link<BrowserAgent, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,15 @@ export interface BrowserlessInstance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContainerImage'
+       *   display name: 'CanonicalTargetId'
        */
-      containerImage: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CpuAllocation'
+       */
+      cpuAllocation: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +224,39 @@ export interface BrowserlessInstance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstanceName'
+       *   display name: 'InstanceType'
        */
-      instanceName: $PropertyDef<'string', 'nullable', 'single'>;
+      instanceType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxSessions'
+       *   display name: 'IsHealthy'
        */
-      maxSessions: $PropertyDef<'integer', 'nullable', 'single'>;
+      isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionedAt'
+       *   display name: 'MemoryLimitMb'
        */
-      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      memoryLimitMb: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TorProxyEnabled'
+       *   display name: 'OntologyVerificationState'
        */
-      torProxyEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpunUpAt'
+       */
+      spunUpAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

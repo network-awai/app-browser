@@ -2,7 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CrawlEngine } from './CrawlEngine.js';
+import type { BrowserlessInstance } from './BrowserlessInstance.js';
 import type { LlmBrowserPipeline } from './LlmBrowserPipeline.js';
+import type { CrawlResult } from './CrawlResult.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,7 +22,8 @@ import type {
 
 export namespace BrowserAgent {
   export type PropertyKeys =
-    | 'agentName'
+    | 'agentVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,23 +31,35 @@ export namespace BrowserAgent {
     | 'governanceStatus'
     | 'isActive'
     | 'lastHeartbeat'
-    | 'llmModelId'
+    | 'ontologyVerificationState'
+    | 'provisionedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'wasmModulePath';
 
   export interface Links {
-    readonly drivingPipelines: $SingleLinkAccessor<LlmBrowserPipeline>;
-    readonly operatedEngines: CrawlEngine.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly dispatchingEngine: $SingleLinkAccessor<CrawlEngine>;
+    readonly hostedInstances: BrowserlessInstance.ObjectSet;
+    readonly linkedPipelines: LlmBrowserPipeline.ObjectSet;
+    readonly producedResults: CrawlResult.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgentName'
+     *   display name: 'AgentVersion'
      */
-    readonly agentName: $PropType['string'] | undefined;
+    readonly agentVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +105,21 @@ export namespace BrowserAgent {
     /**
      *   property status: active
      *
-     *   display name: 'LlmModelId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly llmModelId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProvisionedAt'
+     */
+    readonly provisionedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +168,7 @@ export interface BrowserAgent extends $ObjectTypeDefinition {
     strictProps: BrowserAgent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BrowserAgent';
-    description: 'A WASM-compiled browser agent instance that orchestrates LLM-driven page navigation and interaction.';
+    description: 'A WASM-compiled browser agent instance managed by the etzhayyim graph orchestrator.';
     displayName: 'Browser Agent';
     icon: {
       type: 'blueprint';
@@ -148,14 +177,18 @@ export interface BrowserAgent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivingPipelines: $ObjectMetadata.Link<LlmBrowserPipeline, false>;
-      operatedEngines: $ObjectMetadata.Link<CrawlEngine, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      dispatchingEngine: $ObjectMetadata.Link<CrawlEngine, false>;
+      hostedInstances: $ObjectMetadata.Link<BrowserlessInstance, true>;
+      linkedPipelines: $ObjectMetadata.Link<LlmBrowserPipeline, true>;
+      producedResults: $ObjectMetadata.Link<CrawlResult, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +197,15 @@ export interface BrowserAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AgentName'
+       *   display name: 'AgentVersion'
        */
-      agentName: $PropertyDef<'string', 'nullable', 'single'>;
+      agentVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +251,21 @@ export interface BrowserAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LlmModelId'
+       *   display name: 'OntologyVerificationState'
        */
-      llmModelId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProvisionedAt'
+       */
+      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

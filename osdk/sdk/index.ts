@@ -16,7 +16,9 @@ export {
   CrawlEngine,
   CrawlResult,
   FrontierQueue,
+  RepositoryAnchor,
   LlmBrowserPipeline,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

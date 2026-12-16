@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BrowserAgent } from './BrowserAgent.js';
 import type { FrontierQueue } from './FrontierQueue.js';
-import type { BrowserlessInstance } from './BrowserlessInstance.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +18,34 @@ import type {
 
 export namespace CrawlEngine {
   export type PropertyKeys =
-    | 'antibotEnabled'
+    | 'canonicalTargetId'
     | 'concurrencyLimit'
     | 'createdAt'
+    | 'deployedAt'
     | 'egressPermitted'
     | 'engineVersion'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastDeployedAt'
-    | 'renderTimeoutMs'
+    | 'isDeployed'
+    | 'ontologyVerificationState'
+    | 'rateLimitPerSecond'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly operatingAgents: $SingleLinkAccessor<BrowserAgent>;
-    readonly sourceQueues: FrontierQueue.ObjectSet;
-    readonly usedInstances: BrowserlessInstance.ObjectSet;
+    readonly dispatchedAgents: BrowserAgent.ObjectSet;
+    readonly frontierQueues: FrontierQueue.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AntibotEnabled'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly antibotEnabled: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,6 +58,12 @@ export namespace CrawlEngine {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeployedAt'
+     */
+    readonly deployedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +97,27 @@ export namespace CrawlEngine {
     /**
      *   property status: active
      *
-     *   display name: 'LastDeployedAt'
+     *   display name: 'IsDeployed'
      */
-    readonly lastDeployedAt: $PropType['timestamp'] | undefined;
+    readonly isDeployed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenderTimeoutMs'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly renderTimeoutMs: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RateLimitPerSecond'
+     */
+    readonly rateLimitPerSecond: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +160,7 @@ export interface CrawlEngine extends $ObjectTypeDefinition {
     strictProps: CrawlEngine.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CrawlEngine';
-    description: 'The core crawling engine responsible for fetching, rendering, parsing, and fingerprinting web content.';
+    description: 'The crawl execution engine that dispatches URLs to browser agents.';
     displayName: 'Crawl Engine';
     icon: {
       type: 'blueprint';
@@ -150,15 +169,14 @@ export interface CrawlEngine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatingAgents: $ObjectMetadata.Link<BrowserAgent, false>;
-      sourceQueues: $ObjectMetadata.Link<FrontierQueue, true>;
-      usedInstances: $ObjectMetadata.Link<BrowserlessInstance, true>;
+      dispatchedAgents: $ObjectMetadata.Link<BrowserAgent, true>;
+      frontierQueues: $ObjectMetadata.Link<FrontierQueue, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +185,9 @@ export interface CrawlEngine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AntibotEnabled'
+       *   display name: 'CanonicalTargetId'
        */
-      antibotEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,6 +200,12 @@ export interface CrawlEngine extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeployedAt'
+       */
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +239,27 @@ export interface CrawlEngine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastDeployedAt'
+       *   display name: 'IsDeployed'
        */
-      lastDeployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenderTimeoutMs'
+       *   display name: 'OntologyVerificationState'
        */
-      renderTimeoutMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RateLimitPerSecond'
+       */
+      rateLimitPerSecond: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

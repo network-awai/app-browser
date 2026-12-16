@@ -17,24 +17,38 @@ import type {
 
 export namespace LlmBrowserPipeline {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isProduction'
-    | 'lastModifiedAt'
-    | 'nodeCount'
-    | 'pipelineName'
-    | 'toolCount'
+    | 'isActive'
+    | 'modelIdentifier'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'tokenBudget'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly drivenAgents: BrowserAgent.ObjectSet;
+    readonly augmentingAgent: $SingleLinkAccessor<BrowserAgent>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace LlmBrowserPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'IsProduction'
+     *   display name: 'IsActive'
      */
-    readonly isProduction: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'ModelIdentifier'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly modelIdentifier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nodeCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PipelineName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pipelineName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ToolCount'
+     *   display name: 'TokenBudget'
      */
-    readonly toolCount: $PropType['integer'] | undefined;
+    readonly tokenBudget: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface LlmBrowserPipeline extends $ObjectTypeDefinition {
     strictProps: LlmBrowserPipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LlmBrowserPipeline';
-    description: 'A pipeline definition connecting LLM reasoning nodes to browser actions for autonomous web navigation.';
+    description: 'An AI-LLM-augmented browser pipeline combining WASM inference with browser automation.';
     displayName: 'LLM Browser Pipeline';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,30 @@ export interface LlmBrowserPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivenAgents: $ObjectMetadata.Link<BrowserAgent, true>;
+      augmentingAgent: $ObjectMetadata.Link<BrowserAgent, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface LlmBrowserPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsProduction'
+       *   display name: 'IsActive'
        */
-      isProduction: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'ModelIdentifier'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      modelIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeCount'
+       *   display name: 'OntologyVerificationState'
        */
-      nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PipelineName'
+       *   display name: 'RepositoryAnchorId'
        */
-      pipelineName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ToolCount'
+       *   display name: 'TokenBudget'
        */
-      toolCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      tokenBudget: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,7 +1,7 @@
 ; Markdown Documentation OaC Manifest for network-awai/app-burauza
 ; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
 
-(ontology network.awai.networkawaibrowserorchestration.docs
+(ontology network.awai.burauzabrowsingontology.docs
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:authority "network-awai/app-burauza")
@@ -12,8 +12,8 @@
   (instance :gov/DocumentationArtifact :md/doc-1
     (:md/path "AGENTS.md")
     (:md/role :doc)
-    (:md/bytes 8480)
-    (:md/sha256 "46648784a27112ea9cb7a0c04f8423f5a3baab415433610a4a24a42762170b64"))
+    (:md/bytes 10260)
+    (:md/sha256 "b1d8fad4c29b83b98de5742deef9c6870eae611a00c0acdc15d3a48b11d47138"))
 
   (instance :gov/DocumentationArtifact :md/doc-2
     (:md/path "MIGRATION-TODO.md")
@@ -37,7 +37,7 @@
     (:md/path "docs/browser-llm-aiueos-dapp.md")
     (:md/role :doc)
     (:md/bytes 2275)
-    (:md/sha256 "6bbec43173f38b853932636ef97d3425d8bcc18dde4e5a96d63738b10de4d963"))
+    (:md/sha256 "43df1c0dc50b680d42fb9115233f8a31b70e3cf26957b174dd905cb96754663a"))
 
   (instance :gov/DocumentationArtifact :md/doc-6
     (:md/path "provider/browser-agent/README-clj.md")

@@ -2,8 +2,8 @@
   "actionTypes": {
     "add-bookmark": {
       "apiName": "add-bookmark",
-      "description": "Bookmarks a page into a folder.",
-      "displayName": "Bookmark Page",
+      "description": "Creates a new bookmark entry from the current tab URL and associates it with a folder.",
+      "displayName": "Add Bookmark",
       "operations": [
         {
           "objectTypeApiName": "Bookmark",
@@ -16,102 +16,170 @@
             "type": "string"
           },
           "description": "",
-          "displayName": "bookmarkId",
+          "displayName": "BookmarkId",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
+          "typeClasses": []
         },
-        "folderId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "folderId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "position": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "position",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "profileId": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "profileId",
+          "displayName": "ExecutionMode",
           "required": true,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
               }
             }
           }
         },
-        "title": {
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "title",
+          "displayName": "GovernanceStatus",
           "required": true,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "lte": 512,
-                "type": "text"
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
               }
             }
           }
+        },
+        "label": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Label",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastVisitedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastVisitedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
         },
         "url": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "url",
+          "displayName": "Url",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 2048,
-                "regex": "^(https?|awai|about|file):[^\\s]+$",
-                "type": "text"
-              }
-            }
-          }
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "visitCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "VisitCount",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.add-bookmark",
@@ -119,1259 +187,83 @@
     },
     "cancel-download": {
       "apiName": "cancel-download",
-      "description": "Cancels a download that is still in progress or paused.",
+      "description": "Cancels an in-progress download and marks the artifact as cancelled.",
       "displayName": "Cancel Download",
       "operations": [
         {
-          "objectTypeApiName": "Download",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "endedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "endedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Download",
-            "objectTypeApiName": "Download",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        },
-        "state": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "state",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "inProgress",
-                    "value": "inProgress"
-                  },
-                  {
-                    "displayName": "paused",
-                    "value": "paused"
-                  },
-                  {
-                    "displayName": "completed",
-                    "value": "completed"
-                  },
-                  {
-                    "displayName": "cancelled",
-                    "value": "cancelled"
-                  },
-                  {
-                    "displayName": "failed",
-                    "value": "failed"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        }
-      },
-      "rid": "ri.action.cancel-download",
-      "status": "ACTIVE"
-    },
-    "clear-browsing-data": {
-      "apiName": "clear-browsing-data",
-      "description": "Deletes history entries and finished downloads from before historyClearedBefore.",
-      "displayName": "Clear Browsing Data",
-      "operations": [
-        {
-          "objectTypeApiName": "Profile",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "historyClearedBefore": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "historyClearedBefore",
-          "required": true,
-          "typeClasses": []
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Profile",
-            "objectTypeApiName": "Profile",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.clear-browsing-data",
-      "status": "ACTIVE"
-    },
-    "close-tab": {
-      "apiName": "close-tab",
-      "description": "Closes a tab (it stays in recently closed).",
-      "displayName": "Close Tab",
-      "operations": [
-        {
-          "objectTypeApiName": "Tab",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "closedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "closedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Tab",
-            "objectTypeApiName": "Tab",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.close-tab",
-      "status": "ACTIVE"
-    },
-    "close-window": {
-      "apiName": "close-window",
-      "description": "Closes a window and its tabs (they stay in recently closed).",
-      "displayName": "Close Window",
-      "operations": [
-        {
-          "objectTypeApiName": "BrowserWindow",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "closedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "closedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "BrowserWindow",
-            "objectTypeApiName": "BrowserWindow",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.close-window",
-      "status": "ACTIVE"
-    },
-    "create-bookmark-folder": {
-      "apiName": "create-bookmark-folder",
-      "description": "Creates a bookmark folder, optionally inside another.",
-      "displayName": "New Bookmark Folder",
-      "operations": [
-        {
-          "objectTypeApiName": "BookmarkFolder",
+          "objectTypeApiName": "DownloadArtifact",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "folderId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "folderId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "kind": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "kind",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "bookmarksBar",
-                    "value": "bookmarksBar"
-                  },
-                  {
-                    "displayName": "otherBookmarks",
-                    "value": "otherBookmarks"
-                  },
-                  {
-                    "displayName": "mobileBookmarks",
-                    "value": "mobileBookmarks"
-                  },
-                  {
-                    "displayName": "user",
-                    "value": "user"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "name": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "name",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 256,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "parentFolderId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "parentFolderId",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 128,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "position": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "position",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "profileId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "profileId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        }
-      },
-      "rid": "ri.action.create-bookmark-folder",
-      "status": "ACTIVE"
-    },
-    "create-profile": {
-      "apiName": "create-profile",
-      "description": "Adds a browser profile.",
-      "displayName": "Add Profile",
-      "operations": [
-        {
-          "objectTypeApiName": "Profile",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "displayName",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 128,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "isDefault": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "isDefault",
-          "required": false,
-          "typeClasses": []
-        },
-        "ownerPersonId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ownerPersonId",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 128,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "profileId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "profileId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "syncEnabled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "syncEnabled",
-          "required": false,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.create-profile",
-      "status": "ACTIVE"
-    },
-    "delete-bookmark": {
-      "apiName": "delete-bookmark",
-      "description": "Deletes a bookmark.",
-      "displayName": "Delete Bookmark",
-      "operations": [
-        {
-          "objectTypeApiName": "Bookmark",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "Bookmark",
-            "objectTypeApiName": "Bookmark",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.delete-bookmark",
-      "status": "ACTIVE"
-    },
-    "delete-bookmark-folder": {
-      "apiName": "delete-bookmark-folder",
-      "description": "Deletes an empty user folder.",
-      "displayName": "Delete Bookmark Folder",
-      "operations": [
-        {
-          "objectTypeApiName": "BookmarkFolder",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "BookmarkFolder",
-            "objectTypeApiName": "BookmarkFolder",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.delete-bookmark-folder",
-      "status": "ACTIVE"
-    },
-    "delete-download": {
-      "apiName": "delete-download",
-      "description": "Removes a finished download from the list (the saved file stays in hozon).",
-      "displayName": "Remove From Downloads",
-      "operations": [
-        {
-          "objectTypeApiName": "Download",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "Download",
-            "objectTypeApiName": "Download",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.delete-download",
-      "status": "ACTIVE"
-    },
-    "delete-history-entry": {
-      "apiName": "delete-history-entry",
-      "description": "Deletes one visit from history.",
-      "displayName": "Delete From History",
-      "operations": [
-        {
-          "objectTypeApiName": "HistoryEntry",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "HistoryEntry",
-            "objectTypeApiName": "HistoryEntry",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.delete-history-entry",
-      "status": "ACTIVE"
-    },
-    "delete-profile": {
-      "apiName": "delete-profile",
-      "description": "Removes a profile and everything in it.",
-      "displayName": "Remove Profile",
-      "operations": [
-        {
-          "objectTypeApiName": "Profile",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "Profile",
-            "objectTypeApiName": "Profile",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.delete-profile",
-      "status": "ACTIVE"
-    },
-    "forget-tab": {
-      "apiName": "forget-tab",
-      "description": "Removes a closed tab from recently closed.",
-      "displayName": "Forget Closed Tab",
-      "operations": [
-        {
-          "objectTypeApiName": "Tab",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "Tab",
-            "objectTypeApiName": "Tab",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.forget-tab",
-      "status": "ACTIVE"
-    },
-    "forget-window": {
-      "apiName": "forget-window",
-      "description": "Removes a closed window from recently closed.",
-      "displayName": "Forget Closed Window",
-      "operations": [
-        {
-          "objectTypeApiName": "BrowserWindow",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "BrowserWindow",
-            "objectTypeApiName": "BrowserWindow",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.forget-window",
-      "status": "ACTIVE"
-    },
-    "grant-site-permission": {
-      "apiName": "grant-site-permission",
-      "description": "Allows, blocks or asks for a capability on a site. Allowing location, camera, microphone or clipboard needs per-site consent.",
-      "displayName": "Set Site Permission",
-      "operations": [
-        {
-          "objectTypeApiName": "SitePermission",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "expiresAt": {
+        "completedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "expiresAt",
+          "displayName": "CompletedAt",
           "required": false,
           "typeClasses": []
         },
-        "grantedAt": {
+        "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "grantedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "origin": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "origin",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 512,
-                "regex": "^https?://[A-Za-z0-9.-]+(:\\d+)?$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "permission": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "permission",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "geolocation",
-                    "value": "geolocation"
-                  },
-                  {
-                    "displayName": "camera",
-                    "value": "camera"
-                  },
-                  {
-                    "displayName": "microphone",
-                    "value": "microphone"
-                  },
-                  {
-                    "displayName": "notifications",
-                    "value": "notifications"
-                  },
-                  {
-                    "displayName": "clipboard",
-                    "value": "clipboard"
-                  },
-                  {
-                    "displayName": "popups",
-                    "value": "popups"
-                  },
-                  {
-                    "displayName": "automaticDownloads",
-                    "value": "automaticDownloads"
-                  },
-                  {
-                    "displayName": "storageAccess",
-                    "value": "storageAccess"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "permissionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "permissionId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "profileId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "profileId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "setting": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "setting",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "allow",
-                    "value": "allow"
-                  },
-                  {
-                    "displayName": "block",
-                    "value": "block"
-                  },
-                  {
-                    "displayName": "ask",
-                    "value": "ask"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        }
-      },
-      "rid": "ri.action.grant-site-permission",
-      "status": "ACTIVE"
-    },
-    "open-tab": {
-      "apiName": "open-tab",
-      "description": "Opens a tab in an open window and records the visit (except in incognito).",
-      "displayName": "Open Tab",
-      "operations": [
-        {
-          "objectTypeApiName": "Tab",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "active": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "active",
-          "required": false,
-          "typeClasses": []
-        },
-        "pinned": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "pinned",
-          "required": false,
-          "typeClasses": []
-        },
-        "position": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "position",
-          "required": false,
-          "typeClasses": []
-        },
-        "profileId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "profileId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "tabId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "tabId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "title": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "title",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 512,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "url": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "url",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 2048,
-                "regex": "^(https?|awai|about|file):[^\\s]+$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "windowId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "windowId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        }
-      },
-      "rid": "ri.action.open-tab",
-      "status": "ACTIVE"
-    },
-    "open-window": {
-      "apiName": "open-window",
-      "description": "Opens a window (normal or incognito).",
-      "displayName": "Open Window",
-      "operations": [
-        {
-          "objectTypeApiName": "BrowserWindow",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "focused": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "focused",
-          "required": false,
-          "typeClasses": []
-        },
-        "kind": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "kind",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "normal",
-                    "value": "normal"
-                  },
-                  {
-                    "displayName": "incognito",
-                    "value": "incognito"
-                  },
-                  {
-                    "displayName": "popup",
-                    "value": "popup"
-                  },
-                  {
-                    "displayName": "app",
-                    "value": "app"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "profileId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "profileId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "windowId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "windowId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        }
-      },
-      "rid": "ri.action.open-window",
-      "status": "ACTIVE"
-    },
-    "record-history-visit": {
-      "apiName": "record-history-visit",
-      "description": "Records a page visit in history.",
-      "displayName": "Record Visit",
-      "operations": [
-        {
-          "objectTypeApiName": "HistoryEntry",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "entryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "entryId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "profileId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "profileId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "siteHost": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "siteHost",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 255,
-                "regex": "^[A-Za-z0-9.-]+$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "tabId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "tabId",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 128,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "title": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "title",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 512,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "transition": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "transition",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "link",
-                    "value": "link"
-                  },
-                  {
-                    "displayName": "typed",
-                    "value": "typed"
-                  },
-                  {
-                    "displayName": "reload",
-                    "value": "reload"
-                  },
-                  {
-                    "displayName": "bookmark",
-                    "value": "bookmark"
-                  },
-                  {
-                    "displayName": "formSubmit",
-                    "value": "formSubmit"
-                  },
-                  {
-                    "displayName": "generated",
-                    "value": "generated"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "url": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "url",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 2048,
-                "regex": "^(https?|awai|about|file):[^\\s]+$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "visitCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "visitCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "visitedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "visitedAt",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-history-visit",
-      "status": "ACTIVE"
-    },
-    "revoke-site-permission": {
-      "apiName": "revoke-site-permission",
-      "description": "Removes a site permission so the site asks again.",
-      "displayName": "Reset Site Permission",
-      "operations": [
-        {
-          "objectTypeApiName": "SitePermission",
-          "type": "deleteObject"
-        }
-      ],
-      "parameters": {
-        "objectToDeleteParameter": {
-          "dataType": {
-            "objectApiName": "SitePermission",
-            "objectTypeApiName": "SitePermission",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Delete object",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.revoke-site-permission",
-      "status": "ACTIVE"
-    },
-    "start-download": {
-      "apiName": "start-download",
-      "description": "Starts downloading a file; files flagged dangerous are refused.",
-      "displayName": "Start Download",
-      "operations": [
-        {
-          "objectTypeApiName": "Download",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "dangerVerdict": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "dangerVerdict",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "safe",
-                    "value": "safe"
-                  },
-                  {
-                    "displayName": "uncommon",
-                    "value": "uncommon"
-                  },
-                  {
-                    "displayName": "dangerous",
-                    "value": "dangerous"
-                  },
-                  {
-                    "displayName": "unknown",
-                    "value": "unknown"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
         },
         "downloadId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "downloadId",
+          "displayName": "DownloadId",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
           "required": true,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
               }
             }
           }
@@ -1381,361 +273,46 @@
             "type": "string"
           },
           "description": "",
-          "displayName": "fileName",
+          "displayName": "FileName",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 255,
-                "type": "text"
-              }
-            }
-          }
+          "typeClasses": []
         },
-        "mimeType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "mimeType",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 128,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "profileId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "profileId",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "siteHost": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "siteHost",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 255,
-                "regex": "^[A-Za-z0-9.-]+$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "sourceUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "sourceUrl",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 2048,
-                "regex": "^(https?|awai|about|file):[^\\s]+$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "totalBytes": {
+        "fileSizeBytes": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "totalBytes",
-          "required": false,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.start-download",
-      "status": "ACTIVE"
-    },
-    "update-bookmark": {
-      "apiName": "update-bookmark",
-      "description": "Renames, re-points or moves a bookmark.",
-      "displayName": "Edit Bookmark",
-      "operations": [
-        {
-          "objectTypeApiName": "Bookmark",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "folderId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "folderId",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "lastVisitedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "lastVisitedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Bookmark",
-            "objectTypeApiName": "Bookmark",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
+          "displayName": "FileSizeBytes",
           "required": true,
           "typeClasses": []
         },
-        "position": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "position",
-          "required": false,
-          "typeClasses": []
-        },
-        "title": {
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "title",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 512,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "url": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "url",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 2048,
-                "regex": "^(https?|awai|about|file):[^\\s]+$",
-                "type": "text"
-              }
-            }
-          }
-        }
-      },
-      "rid": "ri.action.update-bookmark",
-      "status": "ACTIVE"
-    },
-    "update-bookmark-folder": {
-      "apiName": "update-bookmark-folder",
-      "description": "Renames or moves a user folder; a folder cannot move into itself.",
-      "displayName": "Rename or Move Bookmark Folder",
-      "operations": [
-        {
-          "objectTypeApiName": "BookmarkFolder",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "name": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "name",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 256,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "BookmarkFolder",
-            "objectTypeApiName": "BookmarkFolder",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
+          "displayName": "GovernanceStatus",
           "required": true,
-          "typeClasses": []
-        },
-        "parentFolderId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "parentFolderId",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 128,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "position": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "position",
-          "required": false,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.update-bookmark-folder",
-      "status": "ACTIVE"
-    },
-    "update-download": {
-      "apiName": "update-download",
-      "description": "Records progress, pauses, resumes, completes or saves a download to hozon.",
-      "displayName": "Pause, Resume or Finish Download",
-      "operations": [
-        {
-          "objectTypeApiName": "Download",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "endedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "endedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Download",
-            "objectTypeApiName": "Download",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        },
-        "receivedBytes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "receivedBytes",
-          "required": false,
-          "typeClasses": []
-        },
-        "savedFileId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "savedFileId",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 128,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "state": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "state",
-          "required": false,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "inProgress",
-                    "value": "inProgress"
+                    "displayName": "admitted",
+                    "value": "admitted"
                   },
                   {
-                    "displayName": "paused",
-                    "value": "paused"
+                    "displayName": "passed",
+                    "value": "passed"
                   },
                   {
-                    "displayName": "completed",
-                    "value": "completed"
+                    "displayName": "recorded",
+                    "value": "recorded"
                   },
                   {
-                    "displayName": "cancelled",
-                    "value": "cancelled"
-                  },
-                  {
-                    "displayName": "failed",
-                    "value": "failed"
+                    "displayName": "blocked",
+                    "value": "blocked"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -1743,57 +320,253 @@
               }
             }
           }
-        }
-      },
-      "rid": "ri.action.update-download",
-      "status": "ACTIVE"
-    },
-    "update-history-entry": {
-      "apiName": "update-history-entry",
-      "description": "Updates a history entry's title or visit count on a repeat visit.",
-      "displayName": "Update History Entry",
-      "operations": [
-        {
-          "objectTypeApiName": "HistoryEntry",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "objectToModifyParameter": {
+        },
+        "isCancelled": {
           "dataType": {
-            "objectApiName": "HistoryEntry",
-            "objectTypeApiName": "HistoryEntry",
-            "type": "object"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "Modify object",
-          "required": true,
+          "displayName": "IsCancelled",
+          "required": false,
           "typeClasses": []
         },
-        "title": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "title",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "tabId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TabId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.cancel-download",
+      "status": "ACTIVE"
+    },
+    "clear-browsing-history": {
+      "apiName": "clear-browsing-history",
+      "description": "Removes all browsing history entries associated with the current session.",
+      "displayName": "Clear Browsing History",
+      "operations": [
+        {
+          "objectTypeApiName": "BrowsingHistoryEntry",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "lte": 512,
-                "type": "text"
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
               }
             }
           }
         },
-        "visitCount": {
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "historyEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HistoryEntryId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "referrerUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReferrerUrl",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "url": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Url",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "visitDurationSeconds": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "visitCount",
-          "required": false,
+          "displayName": "VisitDurationSeconds",
+          "required": true,
           "typeClasses": []
         },
         "visitedAt": {
@@ -1801,120 +574,89 @@
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "visitedAt",
-          "required": false,
+          "displayName": "VisitedAt",
+          "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.update-history-entry",
+      "rid": "ri.action.clear-browsing-history",
       "status": "ACTIVE"
     },
-    "update-profile": {
-      "apiName": "update-profile",
-      "description": "Renames a profile or turns sync on or off.",
-      "displayName": "Edit Profile",
+    "close-browsing-session": {
+      "apiName": "close-browsing-session",
+      "description": "Marks the browsing session as inactive and records the end timestamp.",
+      "displayName": "Close Browsing Session",
       "operations": [
         {
-          "objectTypeApiName": "Profile",
-          "type": "modifyObject"
+          "objectTypeApiName": "BrowsingSession",
+          "type": "createObject"
         }
       ],
       "parameters": {
-        "displayName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "displayName",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 128,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Profile",
-            "objectTypeApiName": "Profile",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        },
-        "syncEnabled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "syncEnabled",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
-        }
-      },
-      "rid": "ri.action.update-profile",
-      "status": "ACTIVE"
-    },
-    "update-site-permission": {
-      "apiName": "update-site-permission",
-      "description": "Changes a site permission setting or its expiry.",
-      "displayName": "Change Site Permission",
-      "operations": [
-        {
-          "objectTypeApiName": "SitePermission",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "expiresAt": {
+        },
+        "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "expiresAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "SitePermission",
-            "objectTypeApiName": "SitePermission",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
-        "setting": {
+        "deviceType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "setting",
+          "displayName": "DeviceType",
           "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "endedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EndedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "allow",
-                    "value": "allow"
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
                   },
                   {
-                    "displayName": "block",
-                    "value": "block"
-                  },
-                  {
-                    "displayName": "ask",
-                    "value": "ask"
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -1922,221 +664,202 @@
               }
             }
           }
-        }
-      },
-      "rid": "ri.action.update-site-permission",
-      "status": "ACTIVE"
-    },
-    "update-tab": {
-      "apiName": "update-tab",
-      "description": "Navigates a tab or changes pin, mute, position, activity or its window.",
-      "displayName": "Navigate, Pin, Mute or Move Tab",
-      "operations": [
-        {
-          "objectTypeApiName": "Tab",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "active": {
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "historyEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HistoryEntryId",
+          "required": false,
+          "typeClasses": []
+        },
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "active",
-          "required": false,
-          "typeClasses": []
-        },
-        "muted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "muted",
-          "required": false,
-          "typeClasses": []
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "Tab",
-            "objectTypeApiName": "Tab",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
+          "displayName": "IsActive",
           "required": true,
           "typeClasses": []
         },
-        "pinned": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "pinned",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "position": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalTabCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "position",
+          "displayName": "TotalTabCount",
           "required": false,
           "typeClasses": []
         },
-        "state": {
+        "updatedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "state",
+          "displayName": "UpdatedAt",
           "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "open",
-                    "value": "open"
-                  },
-                  {
-                    "displayName": "discarded",
-                    "value": "discarded"
-                  },
-                  {
-                    "displayName": "closed",
-                    "value": "closed"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "typeClasses": []
         },
-        "title": {
+        "validationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "title",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "lte": 512,
-                "type": "text"
-              }
-            }
-          }
-        },
-        "url": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "url",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 2048,
-                "regex": "^(https?|awai|about|file):[^\\s]+$",
-                "type": "text"
-              }
-            }
-          }
-        },
-        "windowId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "windowId",
-          "required": false,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "configuredFailureMessage": "Invalid input",
-                "lte": 128,
-                "regex": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
-                "type": "text"
-              }
-            }
-          }
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
         }
       },
-      "rid": "ri.action.update-tab",
+      "rid": "ri.action.close-browsing-session",
       "status": "ACTIVE"
     },
-    "update-window": {
-      "apiName": "update-window",
-      "description": "Changes a window's state or focus.",
-      "displayName": "Focus, Minimize or Maximize Window",
+    "create-bookmark-folder": {
+      "apiName": "create-bookmark-folder",
+      "description": "Creates a new bookmark folder, optionally nested under an existing folder.",
+      "displayName": "Create Bookmark Folder",
       "operations": [
         {
-          "objectTypeApiName": "BrowserWindow",
-          "type": "modifyObject"
+          "objectTypeApiName": "BookmarkFolder",
+          "type": "createObject"
         }
       ],
       "parameters": {
-        "focused": {
+        "bookmarkId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BookmarkId",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "depth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Depth",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "focused",
-          "required": false,
-          "typeClasses": []
-        },
-        "objectToModifyParameter": {
-          "dataType": {
-            "objectApiName": "BrowserWindow",
-            "objectTypeApiName": "BrowserWindow",
-            "type": "object"
-          },
-          "description": "",
-          "displayName": "Modify object",
+          "displayName": "EgressPermitted",
           "required": true,
           "typeClasses": []
         },
-        "state": {
+        "executionMode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "state",
-          "required": false,
+          "displayName": "ExecutionMode",
+          "required": true,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "open",
-                    "value": "open"
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
                   },
                   {
-                    "displayName": "minimized",
-                    "value": "minimized"
-                  },
-                  {
-                    "displayName": "maximized",
-                    "value": "maximized"
-                  },
-                  {
-                    "displayName": "fullscreen",
-                    "value": "fullscreen"
-                  },
-                  {
-                    "displayName": "closed",
-                    "value": "closed"
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -2144,35 +867,431 @@
               }
             }
           }
+        },
+        "folderId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FolderId",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isDefault": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDefault",
+          "required": true,
+          "typeClasses": []
+        },
+        "name": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Name",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
         }
       },
-      "rid": "ri.action.update-window",
+      "rid": "ri.action.create-bookmark-folder",
+      "status": "ACTIVE"
+    },
+    "create-browsing-session": {
+      "apiName": "create-browsing-session",
+      "description": "Initiates a new browsing session and records the start timestamp.",
+      "displayName": "Create Browsing Session",
+      "operations": [
+        {
+          "objectTypeApiName": "BrowsingSession",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deviceType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeviceType",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "endedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EndedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "historyEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HistoryEntryId",
+          "required": false,
+          "typeClasses": []
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalTabCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalTabCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.create-browsing-session",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
-  "interfaceTypes": {},
+  "interfaceTypes": {
+    "gov.DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "displayName": "gov.egressPermitted",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
+          "typeClasses": []
+        },
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.executionMode",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
+          "typeClasses": []
+        },
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.governanceStatus",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
+          "typeClasses": []
+        },
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.validationDigest",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "displayName": "gov.egressPermitted",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
+          "typeClasses": []
+        },
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.executionMode",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
+          "typeClasses": []
+        },
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.governanceStatus",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
+          "typeClasses": []
+        },
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.validationDigest",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
+    }
+  },
   "objectTypes": {
     "Bookmark": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {},
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
       "linkTypes": [
         {
-          "apiName": "folder",
-          "cardinality": "ONE",
-          "displayName": "folder",
-          "foreignKeyPropertyApiName": "folderId",
-          "linkTypeRid": "ri.BookmarkFolder.bookmark-folder-has-bookmark.Bookmark",
+          "apiName": "bookmarks",
+          "cardinality": "MANY",
+          "displayName": "bookmarks",
+          "linkTypeRid": "ri.Bookmark.bookmark-belongs-to-folder.BookmarkFolder",
           "objectTypeApiName": "BookmarkFolder",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "profile",
-          "cardinality": "ONE",
-          "displayName": "profile",
-          "foreignKeyPropertyApiName": "profileId",
-          "linkTypeRid": "ri.Profile.profile-has-bookmark.Bookmark",
-          "objectTypeApiName": "Profile",
           "status": "ACTIVE"
         }
       ],
@@ -2180,7 +1299,7 @@
         "aliases": [],
         "apiName": "Bookmark",
         "datasources": [],
-        "description": "A saved page in a bookmark folder.",
+        "description": "A saved bookmark entry pointing to a specific URL with metadata.",
         "displayName": "Bookmark",
         "icon": {
           "color": "#2D72D2",
@@ -2194,8 +1313,20 @@
             "dataType": {
               "type": "string"
             },
-            "displayName": "bookmarkId",
+            "displayName": "BookmarkId",
             "rid": "ri.Bookmark.bookmarkId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Bookmark.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2206,8 +1337,7 @@
             "dataType": {
               "type": "timestamp"
             },
-            "description": "When the record was created (UTC).",
-            "displayName": "createdAt",
+            "displayName": "CreatedAt",
             "rid": "ri.Bookmark.createdAt",
             "status": {
               "type": "active"
@@ -2215,12 +1345,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "folderId": {
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Bookmark.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "folderId",
-            "rid": "ri.Bookmark.folderId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.Bookmark.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Bookmark.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "label": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Label",
+            "rid": "ri.Bookmark.label",
             "status": {
               "type": "active"
             },
@@ -2231,7 +1397,7 @@
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "lastVisitedAt",
+            "displayName": "LastVisitedAt",
             "rid": "ri.Bookmark.lastVisitedAt",
             "status": {
               "type": "active"
@@ -2239,36 +1405,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "position": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "position",
-            "rid": "ri.Bookmark.position",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Bookmark.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "profileId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "profileId",
-            "rid": "ri.Bookmark.profileId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "title": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "title",
-            "rid": "ri.Bookmark.title",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Bookmark.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2279,8 +1433,7 @@
             "dataType": {
               "type": "timestamp"
             },
-            "description": "When the record last changed (UTC).",
-            "displayName": "updatedAt",
+            "displayName": "UpdatedAt",
             "rid": "ri.Bookmark.updatedAt",
             "status": {
               "type": "active"
@@ -2292,757 +1445,20 @@
             "dataType": {
               "type": "string"
             },
-            "displayName": "url",
+            "displayName": "Url",
             "rid": "ri.Bookmark.url",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.Bookmark",
-        "status": "ACTIVE",
-        "titleProperty": "title"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "BookmarkFolder": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "linkTypes": [
-        {
-          "apiName": "profile",
-          "cardinality": "ONE",
-          "displayName": "profile",
-          "foreignKeyPropertyApiName": "profileId",
-          "linkTypeRid": "ri.Profile.profile-has-bookmark-folder.BookmarkFolder",
-          "objectTypeApiName": "Profile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "subfolders",
-          "cardinality": "MANY",
-          "displayName": "subfolders",
-          "linkTypeRid": "ri.BookmarkFolder.bookmark-folder-has-subfolder.BookmarkFolder",
-          "objectTypeApiName": "BookmarkFolder",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parentFolder",
-          "cardinality": "ONE",
-          "displayName": "parentFolder",
-          "foreignKeyPropertyApiName": "parentFolderId",
-          "linkTypeRid": "ri.BookmarkFolder.bookmark-folder-has-subfolder.BookmarkFolder",
-          "objectTypeApiName": "BookmarkFolder",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "bookmarks",
-          "cardinality": "MANY",
-          "displayName": "bookmarks",
-          "linkTypeRid": "ri.BookmarkFolder.bookmark-folder-has-bookmark.Bookmark",
-          "objectTypeApiName": "Bookmark",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "BookmarkFolder",
-        "datasources": [],
-        "description": "A folder of bookmarks; folders can nest.",
-        "displayName": "Bookmark Folder",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "folderId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "description": "When the record was created (UTC).",
-            "displayName": "createdAt",
-            "rid": "ri.BookmarkFolder.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           },
-          "folderId": {
+          "validationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "folderId",
-            "rid": "ri.BookmarkFolder.folderId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "kind": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "kind",
-            "rid": "ri.BookmarkFolder.kind",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "name": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "name",
-            "rid": "ri.BookmarkFolder.name",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "parentFolderId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "parentFolderId",
-            "rid": "ri.BookmarkFolder.parentFolderId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "position": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "position",
-            "rid": "ri.BookmarkFolder.position",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "profileId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "profileId",
-            "rid": "ri.BookmarkFolder.profileId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "description": "When the record last changed (UTC).",
-            "displayName": "updatedAt",
-            "rid": "ri.BookmarkFolder.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.BookmarkFolder",
-        "status": "ACTIVE",
-        "titleProperty": "name"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "BrowserWindow": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "linkTypes": [
-        {
-          "apiName": "profile",
-          "cardinality": "ONE",
-          "displayName": "profile",
-          "foreignKeyPropertyApiName": "profileId",
-          "linkTypeRid": "ri.Profile.profile-has-window.BrowserWindow",
-          "objectTypeApiName": "Profile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "tabs",
-          "cardinality": "MANY",
-          "displayName": "tabs",
-          "linkTypeRid": "ri.BrowserWindow.window-has-tab.Tab",
-          "objectTypeApiName": "Tab",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "BrowserWindow",
-        "datasources": [],
-        "description": "A browser window holding tabs.",
-        "displayName": "Window",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "windowId",
-        "properties": {
-          "closedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "closedAt",
-            "rid": "ri.BrowserWindow.closedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "description": "When the record was created (UTC).",
-            "displayName": "createdAt",
-            "rid": "ri.BrowserWindow.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "focused": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "focused",
-            "rid": "ri.BrowserWindow.focused",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "kind": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "kind",
-            "rid": "ri.BrowserWindow.kind",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "openedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "openedAt",
-            "rid": "ri.BrowserWindow.openedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "profileId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "profileId",
-            "rid": "ri.BrowserWindow.profileId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "state": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "state",
-            "rid": "ri.BrowserWindow.state",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "description": "When the record last changed (UTC).",
-            "displayName": "updatedAt",
-            "rid": "ri.BrowserWindow.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "windowId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "windowId",
-            "rid": "ri.BrowserWindow.windowId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.BrowserWindow",
-        "status": "ACTIVE",
-        "titleProperty": "windowId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "Download": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "linkTypes": [
-        {
-          "apiName": "profile",
-          "cardinality": "ONE",
-          "displayName": "profile",
-          "foreignKeyPropertyApiName": "profileId",
-          "linkTypeRid": "ri.Profile.profile-has-download.Download",
-          "objectTypeApiName": "Profile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "savedFile",
-          "cardinality": "ONE",
-          "displayName": "savedFile",
-          "foreignKeyPropertyApiName": "savedFileId",
-          "linkTypeRid": "ri.File.file-saved-from-download.Download",
-          "objectTypeApiName": "File",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "Download",
-        "datasources": [],
-        "description": "A file downloaded from a site; a completed download can be saved to hozon as a File.",
-        "displayName": "Download",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "downloadId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "description": "When the record was created (UTC).",
-            "displayName": "createdAt",
-            "rid": "ri.Download.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dangerVerdict": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "dangerVerdict",
-            "rid": "ri.Download.dangerVerdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "downloadId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "downloadId",
-            "rid": "ri.Download.downloadId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "endedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "endedAt",
-            "rid": "ri.Download.endedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fileName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "fileName",
-            "rid": "ri.Download.fileName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "mimeType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "mimeType",
-            "rid": "ri.Download.mimeType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "profileId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "profileId",
-            "rid": "ri.Download.profileId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "receivedBytes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "receivedBytes",
-            "rid": "ri.Download.receivedBytes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "savedFileId": {
-            "dataType": {
-              "type": "string"
-            },
-            "description": "hozon File primary key once saved.",
-            "displayName": "savedFileId",
-            "rid": "ri.Download.savedFileId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "siteHost": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "siteHost",
-            "rid": "ri.Download.siteHost",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "sourceUrl",
-            "rid": "ri.Download.sourceUrl",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "startedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "startedAt",
-            "rid": "ri.Download.startedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "state": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "state",
-            "rid": "ri.Download.state",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalBytes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "totalBytes",
-            "rid": "ri.Download.totalBytes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "description": "When the record last changed (UTC).",
-            "displayName": "updatedAt",
-            "rid": "ri.Download.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.Download",
-        "status": "ACTIVE",
-        "titleProperty": "fileName"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "File": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "linkTypes": [
-        {
-          "apiName": "burauzaDownloads",
-          "cardinality": "MANY",
-          "displayName": "burauzaDownloads",
-          "linkTypeRid": "ri.File.file-saved-from-download.Download",
-          "objectTypeApiName": "Download",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "File",
-        "datasources": [],
-        "displayName": "File",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "fileId",
-        "properties": {
-          "fileId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "fileId",
-            "rid": "ri.File.fileId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "name": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "name",
-            "rid": "ri.File.name",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.File",
-        "status": "ACTIVE",
-        "titleProperty": "name"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "HistoryEntry": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "linkTypes": [
-        {
-          "apiName": "profile",
-          "cardinality": "ONE",
-          "displayName": "profile",
-          "foreignKeyPropertyApiName": "profileId",
-          "linkTypeRid": "ri.Profile.profile-has-history-entry.HistoryEntry",
-          "objectTypeApiName": "Profile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "tab",
-          "cardinality": "ONE",
-          "displayName": "tab",
-          "foreignKeyPropertyApiName": "tabId",
-          "linkTypeRid": "ri.Tab.tab-visited-history-entry.HistoryEntry",
-          "objectTypeApiName": "Tab",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "HistoryEntry",
-        "datasources": [],
-        "description": "A visit to a page, grouped by site and date in history views.",
-        "displayName": "History Entry",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entryId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "description": "When the record was created (UTC).",
-            "displayName": "createdAt",
-            "rid": "ri.HistoryEntry.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "entryId",
-            "rid": "ri.HistoryEntry.entryId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "profileId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "profileId",
-            "rid": "ri.HistoryEntry.profileId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "siteHost": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "siteHost",
-            "rid": "ri.HistoryEntry.siteHost",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tabId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "tabId",
-            "rid": "ri.HistoryEntry.tabId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "title": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "title",
-            "rid": "ri.HistoryEntry.title",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "transition": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "transition",
-            "rid": "ri.HistoryEntry.transition",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "description": "When the record last changed (UTC).",
-            "displayName": "updatedAt",
-            "rid": "ri.HistoryEntry.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "url": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "url",
-            "rid": "ri.HistoryEntry.url",
+            "displayName": "ValidationDigest",
+            "rid": "ri.Bookmark.validationDigest",
             "status": {
               "type": "active"
             },
@@ -3053,20 +1469,8 @@
             "dataType": {
               "type": "integer"
             },
-            "displayName": "visitCount",
-            "rid": "ri.HistoryEntry.visitCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "visitedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "visitedAt",
-            "rid": "ri.HistoryEntry.visitedAt",
+            "displayName": "VisitCount",
+            "rid": "ri.Bookmark.visitCount",
             "status": {
               "type": "active"
             },
@@ -3074,185 +1478,137 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.HistoryEntry",
+        "rid": "ri.Bookmark",
         "status": "ACTIVE",
-        "titleProperty": "title"
+        "titleProperty": "bookmarkId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "Person": {
+    "BookmarkFolder": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "linkTypes": [
-        {
-          "apiName": "burauzaProfiles",
-          "cardinality": "MANY",
-          "displayName": "burauzaProfiles",
-          "linkTypeRid": "ri.Person.person-owns-profile.Profile",
-          "objectTypeApiName": "Profile",
-          "status": "ACTIVE"
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
         }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "Person",
-        "datasources": [],
-        "displayName": "Person",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "personId",
-        "properties": {
-          "displayName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "displayName",
-            "rid": "ri.Person.displayName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "personId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "personId",
-            "rid": "ri.Person.personId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.Person",
-        "status": "ACTIVE",
-        "titleProperty": "displayName"
       },
-      "sharedPropertyTypeMapping": {}
-    },
-    "Profile": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "windows",
-          "cardinality": "MANY",
-          "displayName": "windows",
-          "linkTypeRid": "ri.Profile.profile-has-window.BrowserWindow",
-          "objectTypeApiName": "BrowserWindow",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "tabs",
-          "cardinality": "MANY",
-          "displayName": "tabs",
-          "linkTypeRid": "ri.Profile.profile-has-tab.Tab",
-          "objectTypeApiName": "Tab",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "bookmarkFolders",
-          "cardinality": "MANY",
-          "displayName": "bookmarkFolders",
-          "linkTypeRid": "ri.Profile.profile-has-bookmark-folder.BookmarkFolder",
-          "objectTypeApiName": "BookmarkFolder",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "bookmarks",
-          "cardinality": "MANY",
-          "displayName": "bookmarks",
-          "linkTypeRid": "ri.Profile.profile-has-bookmark.Bookmark",
+          "apiName": "parentFolder",
+          "cardinality": "ONE",
+          "displayName": "parentFolder",
+          "foreignKeyPropertyApiName": "bookmarkId",
+          "linkTypeRid": "ri.Bookmark.bookmark-belongs-to-folder.BookmarkFolder",
           "objectTypeApiName": "Bookmark",
           "status": "ACTIVE"
-        },
-        {
-          "apiName": "historyEntries",
-          "cardinality": "MANY",
-          "displayName": "historyEntries",
-          "linkTypeRid": "ri.Profile.profile-has-history-entry.HistoryEntry",
-          "objectTypeApiName": "HistoryEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "downloads",
-          "cardinality": "MANY",
-          "displayName": "downloads",
-          "linkTypeRid": "ri.Profile.profile-has-download.Download",
-          "objectTypeApiName": "Download",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sitePermissions",
-          "cardinality": "MANY",
-          "displayName": "sitePermissions",
-          "linkTypeRid": "ri.Profile.profile-has-site-permission.SitePermission",
-          "objectTypeApiName": "SitePermission",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "ownerPerson",
-          "cardinality": "ONE",
-          "displayName": "ownerPerson",
-          "foreignKeyPropertyApiName": "ownerPersonId",
-          "linkTypeRid": "ri.Person.person-owns-profile.Profile",
-          "objectTypeApiName": "Person",
-          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "Profile",
+        "apiName": "BookmarkFolder",
         "datasources": [],
-        "description": "A browser profile: its own windows, bookmarks, history, downloads and site settings.",
-        "displayName": "Profile",
+        "description": "A folder used to organize bookmarks into hierarchical categories.",
+        "displayName": "Bookmark Folder",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "profileId",
+        "primaryKey": "folderId",
         "properties": {
+          "bookmarkId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BookmarkId",
+            "rid": "ri.BookmarkFolder.bookmarkId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BookmarkFolder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "description": "When the record was created (UTC).",
-            "displayName": "createdAt",
-            "rid": "ri.Profile.createdAt",
+            "displayName": "CreatedAt",
+            "rid": "ri.BookmarkFolder.createdAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "displayName": {
+          "depth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Depth",
+            "rid": "ri.BookmarkFolder.depth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.BookmarkFolder.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "displayName",
-            "rid": "ri.Profile.displayName",
+            "displayName": "ExecutionMode",
+            "rid": "ri.BookmarkFolder.executionMode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "historyClearedBefore": {
+          "folderId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "description": "Browsing data before this time was cleared.",
-            "displayName": "historyClearedBefore",
-            "rid": "ri.Profile.historyClearedBefore",
+            "displayName": "FolderId",
+            "rid": "ri.BookmarkFolder.folderId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.BookmarkFolder.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -3263,45 +1619,44 @@
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "isDefault",
-            "rid": "ri.Profile.isDefault",
+            "displayName": "IsDefault",
+            "rid": "ri.BookmarkFolder.isDefault",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ownerPersonId": {
+          "name": {
             "dataType": {
               "type": "string"
             },
-            "description": "renrakusaki Person primary key of the profile owner.",
-            "displayName": "ownerPersonId",
-            "rid": "ri.Profile.ownerPersonId",
+            "displayName": "Name",
+            "rid": "ri.BookmarkFolder.name",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "profileId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "profileId",
-            "rid": "ri.Profile.profileId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BookmarkFolder.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "syncEnabled": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "syncEnabled",
-            "rid": "ri.Profile.syncEnabled",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BookmarkFolder.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -3312,9 +1667,20 @@
             "dataType": {
               "type": "timestamp"
             },
-            "description": "When the record last changed (UTC).",
-            "displayName": "updatedAt",
-            "rid": "ri.Profile.updatedAt",
+            "displayName": "UpdatedAt",
+            "rid": "ri.BookmarkFolder.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.BookmarkFolder.validationDigest",
             "status": {
               "type": "active"
             },
@@ -3322,194 +1688,47 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.Profile",
+        "rid": "ri.BookmarkFolder",
         "status": "ACTIVE",
-        "titleProperty": "displayName"
+        "titleProperty": "folderId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SitePermission": {
+    "BrowserTab": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "linkTypes": [
-        {
-          "apiName": "profile",
-          "cardinality": "ONE",
-          "displayName": "profile",
-          "foreignKeyPropertyApiName": "profileId",
-          "linkTypeRid": "ri.Profile.profile-has-site-permission.SitePermission",
-          "objectTypeApiName": "Profile",
-          "status": "ACTIVE"
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
         }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "SitePermission",
-        "datasources": [],
-        "description": "Whether a site may use a capability (location, camera, notifications ...).",
-        "displayName": "Site Permission",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "permissionId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "description": "When the record was created (UTC).",
-            "displayName": "createdAt",
-            "rid": "ri.SitePermission.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "expiresAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "expiresAt",
-            "rid": "ri.SitePermission.expiresAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "grantedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "grantedAt",
-            "rid": "ri.SitePermission.grantedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "origin": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "origin",
-            "rid": "ri.SitePermission.origin",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "permission": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "permission",
-            "rid": "ri.SitePermission.permission",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "permissionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "permissionId",
-            "rid": "ri.SitePermission.permissionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "profileId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "profileId",
-            "rid": "ri.SitePermission.profileId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "setting": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "setting",
-            "rid": "ri.SitePermission.setting",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "description": "When the record last changed (UTC).",
-            "displayName": "updatedAt",
-            "rid": "ri.SitePermission.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.SitePermission",
-        "status": "ACTIVE",
-        "titleProperty": "origin"
       },
-      "sharedPropertyTypeMapping": {}
-    },
-    "Tab": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "profile",
+          "apiName": "parentSession",
           "cardinality": "ONE",
-          "displayName": "profile",
-          "foreignKeyPropertyApiName": "profileId",
-          "linkTypeRid": "ri.Profile.profile-has-tab.Tab",
-          "objectTypeApiName": "Profile",
+          "displayName": "parentSession",
+          "foreignKeyPropertyApiName": "sessionId",
+          "linkTypeRid": "ri.BrowsingSession.session-contains-tab.BrowserTab",
+          "objectTypeApiName": "BrowsingSession",
           "status": "ACTIVE"
         },
         {
-          "apiName": "window",
-          "cardinality": "ONE",
-          "displayName": "window",
-          "foreignKeyPropertyApiName": "windowId",
-          "linkTypeRid": "ri.BrowserWindow.window-has-tab.Tab",
-          "objectTypeApiName": "BrowserWindow",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "historyEntries",
+          "apiName": "downloads",
           "cardinality": "MANY",
-          "displayName": "historyEntries",
-          "linkTypeRid": "ri.Tab.tab-visited-history-entry.HistoryEntry",
-          "objectTypeApiName": "HistoryEntry",
+          "displayName": "downloads",
+          "linkTypeRid": "ri.BrowserTab.download-originates-from-tab.DownloadArtifact",
+          "objectTypeApiName": "DownloadArtifact",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "Tab",
+        "apiName": "BrowserTab",
         "datasources": [],
-        "description": "A tab showing one page in a window.",
-        "displayName": "Tab",
+        "description": "An individual tab within a browsing session, tracking the current URL and page state.",
+        "displayName": "Browser Tab",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -3518,24 +1737,12 @@
         "pluralDisplayName": "",
         "primaryKey": "tabId",
         "properties": {
-          "active": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "active",
-            "rid": "ri.Tab.active",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "closedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "closedAt",
-            "rid": "ri.Tab.closedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BrowserTab.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -3546,33 +1753,92 @@
             "dataType": {
               "type": "timestamp"
             },
-            "description": "When the record was created (UTC).",
-            "displayName": "createdAt",
-            "rid": "ri.Tab.createdAt",
+            "displayName": "CreatedAt",
+            "rid": "ri.BrowserTab.createdAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastActiveAt": {
+          "currentUrl": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "lastActiveAt",
-            "rid": "ri.Tab.lastActiveAt",
+            "displayName": "CurrentUrl",
+            "rid": "ri.BrowserTab.currentUrl",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "muted": {
+          "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "muted",
-            "rid": "ri.Tab.muted",
+            "displayName": "EgressPermitted",
+            "rid": "ri.BrowserTab.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.BrowserTab.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.BrowserTab.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPinned": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPinned",
+            "rid": "ri.BrowserTab.isPinned",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "loadDurationMs": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "LoadDurationMs",
+            "rid": "ri.BrowserTab.loadDurationMs",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BrowserTab.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -3583,56 +1849,32 @@
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "openedAt",
-            "rid": "ri.Tab.openedAt",
+            "displayName": "OpenedAt",
+            "rid": "ri.BrowserTab.openedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pinned": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "pinned",
-            "rid": "ri.Tab.pinned",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "position": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "position",
-            "rid": "ri.Tab.position",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "profileId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "profileId",
-            "rid": "ri.Tab.profileId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BrowserTab.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "state": {
+          "sessionId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "state",
-            "rid": "ri.Tab.state",
+            "displayName": "SessionId",
+            "rid": "ri.BrowserTab.sessionId",
             "status": {
               "type": "active"
             },
@@ -3643,8 +1885,8 @@
             "dataType": {
               "type": "string"
             },
-            "displayName": "tabId",
-            "rid": "ri.Tab.tabId",
+            "displayName": "TabId",
+            "rid": "ri.BrowserTab.tabId",
             "status": {
               "type": "active"
             },
@@ -3655,8 +1897,8 @@
             "dataType": {
               "type": "string"
             },
-            "displayName": "title",
-            "rid": "ri.Tab.title",
+            "displayName": "Title",
+            "rid": "ri.BrowserTab.title",
             "status": {
               "type": "active"
             },
@@ -3667,9 +1909,181 @@
             "dataType": {
               "type": "timestamp"
             },
-            "description": "When the record last changed (UTC).",
-            "displayName": "updatedAt",
-            "rid": "ri.Tab.updatedAt",
+            "displayName": "UpdatedAt",
+            "rid": "ri.BrowserTab.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.BrowserTab.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.BrowserTab",
+        "status": "ACTIVE",
+        "titleProperty": "tabId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "BrowsingHistoryEntry": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "historyEntries",
+          "cardinality": "MANY",
+          "displayName": "historyEntries",
+          "linkTypeRid": "ri.BrowsingHistoryEntry.history-entry-belongs-to-session.BrowsingSession",
+          "objectTypeApiName": "BrowsingSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "BrowsingHistoryEntry",
+        "datasources": [],
+        "description": "A single entry in the user's browsing history recording a page visit.",
+        "displayName": "Browsing History Entry",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "historyEntryId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BrowsingHistoryEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.BrowsingHistoryEntry.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.BrowsingHistoryEntry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.BrowsingHistoryEntry.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.BrowsingHistoryEntry.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "historyEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HistoryEntryId",
+            "rid": "ri.BrowsingHistoryEntry.historyEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BrowsingHistoryEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "referrerUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReferrerUrl",
+            "rid": "ri.BrowsingHistoryEntry.referrerUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BrowsingHistoryEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.BrowsingHistoryEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -3680,20 +2094,44 @@
             "dataType": {
               "type": "string"
             },
-            "displayName": "url",
-            "rid": "ri.Tab.url",
+            "displayName": "Url",
+            "rid": "ri.BrowsingHistoryEntry.url",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "windowId": {
+          "validationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "windowId",
-            "rid": "ri.Tab.windowId",
+            "displayName": "ValidationDigest",
+            "rid": "ri.BrowsingHistoryEntry.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "visitDurationSeconds": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "VisitDurationSeconds",
+            "rid": "ri.BrowsingHistoryEntry.visitDurationSeconds",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "visitedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VisitedAt",
+            "rid": "ri.BrowsingHistoryEntry.visitedAt",
             "status": {
               "type": "active"
             },
@@ -3701,195 +2139,689 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.Tab",
+        "rid": "ri.BrowsingHistoryEntry",
         "status": "ACTIVE",
-        "titleProperty": "title"
+        "titleProperty": "historyEntryId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "BrowsingSession": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "tabs",
+          "cardinality": "MANY",
+          "displayName": "tabs",
+          "linkTypeRid": "ri.BrowsingSession.session-contains-tab.BrowserTab",
+          "objectTypeApiName": "BrowserTab",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "parentSession",
+          "cardinality": "ONE",
+          "displayName": "parentSession",
+          "foreignKeyPropertyApiName": "historyEntryId",
+          "linkTypeRid": "ri.BrowsingHistoryEntry.history-entry-belongs-to-session.BrowsingSession",
+          "objectTypeApiName": "BrowsingHistoryEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.burauza-browsing-ontology-to-repository-anchor.BrowsingSession",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.burauza-browsing-ontology-to-canonical-parent.BrowsingSession",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "BrowsingSession",
+        "datasources": [],
+        "description": "A single browsing session initiated by the user, containing multiple tabs and navigation history.",
+        "displayName": "Browsing Session",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "sessionId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BrowsingSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.BrowsingSession.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deviceType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeviceType",
+            "rid": "ri.BrowsingSession.deviceType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.BrowsingSession.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "endedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EndedAt",
+            "rid": "ri.BrowsingSession.endedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.BrowsingSession.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.BrowsingSession.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "historyEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HistoryEntryId",
+            "rid": "ri.BrowsingSession.historyEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.BrowsingSession.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BrowsingSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BrowsingSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionId",
+            "rid": "ri.BrowsingSession.sessionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.BrowsingSession.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalTabCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalTabCount",
+            "rid": "ri.BrowsingSession.totalTabCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.BrowsingSession.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.BrowsingSession.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.BrowsingSession",
+        "status": "ACTIVE",
+        "titleProperty": "sessionId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "DownloadArtifact": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sourceTab",
+          "cardinality": "ONE",
+          "displayName": "sourceTab",
+          "foreignKeyPropertyApiName": "tabId",
+          "linkTypeRid": "ri.BrowserTab.download-originates-from-tab.DownloadArtifact",
+          "objectTypeApiName": "BrowserTab",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "DownloadArtifact",
+        "datasources": [],
+        "description": "A file download initiated or completed through the browser.",
+        "displayName": "Download Artifact",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "downloadId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DownloadArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.DownloadArtifact.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DownloadArtifact.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "downloadId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DownloadId",
+            "rid": "ri.DownloadArtifact.downloadId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.DownloadArtifact.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.DownloadArtifact.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fileName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FileName",
+            "rid": "ri.DownloadArtifact.fileName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fileSizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FileSizeBytes",
+            "rid": "ri.DownloadArtifact.fileSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DownloadArtifact.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isCancelled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCancelled",
+            "rid": "ri.DownloadArtifact.isCancelled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DownloadArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DownloadArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceUrl",
+            "rid": "ri.DownloadArtifact.sourceUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.DownloadArtifact.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tabId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TabId",
+            "rid": "ri.DownloadArtifact.tabId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.DownloadArtifact.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.DownloadArtifact.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.DownloadArtifact",
+        "status": "ACTIVE",
+        "titleProperty": "downloadId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "burauzaBrowsingOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "burauzaBrowsingOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.burauza-browsing-ontology-to-repository-anchor.BrowsingSession",
+          "objectTypeApiName": "BrowsingSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "burauzaBrowsingOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "burauzaBrowsingOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.burauza-browsing-ontology-to-canonical-parent.BrowsingSession",
+          "objectTypeApiName": "BrowsingSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppBurauza",
-    "description": "User ontology for Awai Burauza (browser): profiles, windows, tabs, bookmarks and folders, history, downloads and site permissions. Crawler types live in the crawler. namespace.",
-    "displayName": "Burauza Browser Ontology",
+    "description": "Ontology for tracking user browsing sessions, bookmarks, tabs, and download artifacts within the Burauza browser application.",
+    "displayName": "Burauza Browsing Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-burauza-v1"
   },
-  "queryTypes": {
-    "bookmarksInFolder": {
-      "apiName": "bookmarksInFolder",
-      "description": "Bookmarks in a folder by position; recursive includes subfolders.",
-      "displayName": "Bookmarks In Folder",
-      "output": {
-        "subType": {
-          "objectApiName": "Bookmark",
-          "objectTypeApiName": "Bookmark",
-          "type": "object"
-        },
-        "type": "array"
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
+      "dataType": {
+        "type": "boolean"
       },
-      "parameters": {
-        "folderId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "Folder to list.",
-          "required": true
-        },
-        "recursive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "Include subfolders.",
-          "required": false
-        }
-      },
-      "rid": "ri.function-registry.main.function.network-awai-app-burauza.bookmarksInFolder",
-      "typeReferences": {},
-      "version": "1.0.0"
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
+      "typeClasses": []
     },
-    "downloads": {
-      "apiName": "downloads",
-      "description": "Downloads newest first, optionally only one state.",
-      "displayName": "Downloads",
-      "output": {
-        "subType": {
-          "objectApiName": "Download",
-          "objectTypeApiName": "Download",
-          "type": "object"
-        },
-        "type": "array"
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
+      "dataType": {
+        "type": "string"
       },
-      "parameters": {
-        "profileId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "Profile to list.",
-          "required": true
-        },
-        "state": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "Only downloads in this state.",
-          "required": false
-        }
-      },
-      "rid": "ri.function-registry.main.function.network-awai-app-burauza.downloads",
-      "typeReferences": {},
-      "version": "1.0.0"
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
+      "typeClasses": []
     },
-    "historyByDate": {
-      "apiName": "historyByDate",
-      "description": "History entries visited in [from, to), newest first.",
-      "displayName": "History By Date",
-      "output": {
-        "subType": {
-          "objectApiName": "HistoryEntry",
-          "objectTypeApiName": "HistoryEntry",
-          "type": "object"
-        },
-        "type": "array"
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
+      "dataType": {
+        "type": "string"
       },
-      "parameters": {
-        "from": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "Start (inclusive).",
-          "required": true
-        },
-        "profileId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "Profile to search.",
-          "required": true
-        },
-        "to": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "End (exclusive).",
-          "required": true
-        }
-      },
-      "rid": "ri.function-registry.main.function.network-awai-app-burauza.historyByDate",
-      "typeReferences": {},
-      "version": "1.0.0"
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
+      "typeClasses": []
     },
-    "historyBySite": {
-      "apiName": "historyBySite",
-      "description": "History entries for one site host (subdomains included), newest first.",
-      "displayName": "History By Site",
-      "output": {
-        "subType": {
-          "objectApiName": "HistoryEntry",
-          "objectTypeApiName": "HistoryEntry",
-          "type": "object"
-        },
-        "type": "array"
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
+      "dataType": {
+        "type": "string"
       },
-      "parameters": {
-        "limit": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "Maximum entries (1-500).",
-          "required": false
-        },
-        "profileId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "Profile to search.",
-          "required": true
-        },
-        "siteHost": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "Host such as example.org.",
-          "required": true
-        }
-      },
-      "rid": "ri.function-registry.main.function.network-awai-app-burauza.historyBySite",
-      "typeReferences": {},
-      "version": "1.0.0"
-    },
-    "openTabs": {
-      "apiName": "openTabs",
-      "description": "Tabs that are open (or discarded) in open windows, by window then position.",
-      "displayName": "Open Tabs",
-      "output": {
-        "subType": {
-          "objectApiName": "Tab",
-          "objectTypeApiName": "Tab",
-          "type": "object"
-        },
-        "type": "array"
-      },
-      "parameters": {
-        "profileId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "Profile to list.",
-          "required": true
-        },
-        "windowId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "Only this window.",
-          "required": false
-        }
-      },
-      "rid": "ri.function-registry.main.function.network-awai-app-burauza.openTabs",
-      "typeReferences": {},
-      "version": "1.0.0"
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
+      "typeClasses": []
     }
   },
-  "sharedPropertyTypes": {},
   "valueTypes": {}
 }
